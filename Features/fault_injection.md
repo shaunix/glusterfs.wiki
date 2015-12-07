@@ -1,15 +1,14 @@
-Feature
--------
+# Fault injection
+
+## Feature
 
 Add fault injection capabilities to gluster.
 
-Summary
--------
+## Summary
 
 This feature adds white and grey box support for testing rare events unlikely to happen on their own.
 
-Owners
-------
+## Owners
 
 Krishnan Parthasarathi<kparthas@redhat.com>
 
@@ -19,13 +18,11 @@ Dan Lambright <dlambrig@redhat.com>
 
 Atin Mukherjee <amukherj@redhat.com>
 
-Current status
---------------
+## Current status
 
 In Design
 
-Detailed description
---------------------
+## Detailed description
 
 The mechanisms are for forcing errors or unusual circumstances to happen. This may be done in two ways.
 
@@ -33,13 +30,11 @@ The first "white box" way is to force conditionals within the code to be entered
 
 The second "grey box" way is to insert faults at the level of the translator (as opposed to a line of code). A new translator is built that would learn state transitions and modify them in order to force unusual circumstances to occur which can be tested.
 
-Benefits to glusterfs
----------------------
+## Benefits to glusterfs
 
 Increase code coverage.
 
-Scope
------
+## Scope
 
 ### Nature of proposed change
 
@@ -57,20 +52,14 @@ A mechanism to enable/disable faults while gluster is running shall be introduce
 
 ### Implications on 'glusterd'
 
-How to test
------------
+## How to test
 
-User experience
----------------
+## User experience
 
-Dependencies
-------------
+## Dependencies
 
-Documentation
--------------
+## Documentation
 
-Status
-------
+## Status
 
-Comments and discussion
------------------------
+## Comments and discussion

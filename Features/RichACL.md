@@ -1,22 +1,20 @@
-Feature
--------
+# RichACL Support
+
+## Feature
 
 RichACL Support in GlusterFS
 
-Summary
--------
+## Summary
 
 GlusterFS supports POSIX ACL. GlusterFS volume is accessible via multiple access protocols e.g. Fuse, NFSv3, NFSv4 (NFS-Ganesha), SMB, etc. All of which use different ACLs. To provide multi-protocol access GluterFS should support a compatible and more richer ACLs. And hence RichACL.
 
 -
 
-Owners
-------
+## Owners
 
 Rajesh Joseph <rjoseph@redhat.com>
 
-Current status
---------------
+## Current status
 
 Gluster implementation yet to start.
 
@@ -24,11 +22,9 @@ Andreas Gruenbacher provided RichACL support in Ext4 and also provided librichac
 
 <https://copr.fedoraproject.org/coprs/devos/richacl/>
 
-Related Feature Requests and Bugs
----------------------------------
+## Related Feature Requests and Bugs
 
-Detailed Description
---------------------
+## Detailed Description
 
 Richacls are an implementation of NFSv4 ACLs which has been extended by file masks to better fit the standard POSIX file permission model. The main goal is to provide a consistent file permission model locally as well as over various remote file system protocols like NFSv4 and CIFS; this is expected to significantly improve interoperability in mixed operating system environments, both when Linux is used as a client and as a server.
 
@@ -38,13 +34,11 @@ Planning to provide a new xlator which can provide support for richacl. RichACL 
 
 RichACLs are stored as Extended Attributes (EA) in the file-system. If the lower file-system can support RichACL then RichACLs can be directly stored as "system.richacl" else it needs to be stored with a different name.
 
-Benefit to GlusterFS
---------------------
+## Benefit to GlusterFS
 
 Needed for multi-protocol support. Users can get more granular ACL support.
 
-Scope
------
+## Scope
 
 ### Nature of proposed change
 
@@ -54,17 +48,12 @@ New RichACL translator.
 
 New extended attributes will be used
 
-How To Test
------------
+## How To Test
 
-Dependencies
-------------
+## Dependencies
 
-Documentation
--------------
+## Documentation
 
-Status
-------
+## Status
 
-Comments and Discussion
------------------------
+## Comments and Discussion

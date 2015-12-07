@@ -1,10 +1,10 @@
-Feature
--------
+# Gluster Compliance/Archive
+
+## Feature
 
 Gluster Compliance/Archive
 
-Summary
--------
+## Summary
 
 This feature is about having WORM-based compliance/archiving solution in glusterfs. It mainly focus on the following
 
@@ -18,10 +18,9 @@ To address the the above we are proposing the following in glusterfs
 -   ***WORM Data Maintenance***
 -   ***WORM based Data Tiering***
 
-Detailed Description
---------------------
+## Detailed Description
 
-**Write Once Read Multiple (WORM) File System**
+### Write Once Read Multiple (WORM) File System
 
 ::\***WORM/Retention FS**: A file-system that supports immutable(read-only) and undeletable files. Each file have its own worm/retention attribute.
 
@@ -47,11 +46,11 @@ Detailed Description
 
 ::::\* Encryption (Encrypted format with key)
 
-**Life cycle of a file in a WORM/Retained filesystem**
+### Life cycle of a file in a WORM/Retained filesystem
 
 ![](WORM-Life.png "WORM-Life.png")
 
-**WORM Data Maintenance**
+### WORM Data Maintenance
 
 ::\***Data Validation/Bitrot Protection**:: Ensuring the data validity of Immutable/Read-only file and safe guarding from bit-rot or any other data corruption.
 
@@ -71,7 +70,7 @@ Detailed Description
 
 ::::\***Encrypted Data**:: Normal Delete will follow key shredding. This will optimize the data shredding.
 
-**WORM based Data Tiering**
+### WORM based Data Tiering
 
 ![Overview of WORM Volume Tiering](WORM-Tiering2.png "Overview of WORM Volume Tiering")
 
@@ -127,24 +126,20 @@ Detailed Description
 
 ::::\***Cold Storage Segregation**:: Cold Storage (Backup and Archival ISV) can be attached to the Passive Volume tier with out interacting with the active cluster.
 
-Owners
-------
+## Owners
 
 Joseph Fernandes <josferna@redhat.com>
 
-Current status
---------------
+## Current status
 
 Proposal phase
 
-Benefit to GlusterFS
---------------------
+## Benefit to GlusterFS
 
 -   Glusterfs will have more realistic Compliance & Archival solution
 -   Glusterfs will have dept in HSM (Hierarchical Storage Management)
 
-Scope
------
+## Scope
 
 ### Nature of proposed change
 
@@ -293,38 +288,32 @@ TBD As the design gets into detail
 
 TBD As the design gets in detail.
 
-How To Test
------------
+## How To Test
 
 <Description on Testing the feature>
 
 TBD As the design gets in detail.
 
-User Experience
----------------
+## User Experience
 
 <Changes in CLI, effect on User experience...>
 
 TBD As the design gets in detail.
 
-Dependencies
-------------
+## Dependencies
 
 <Dependencies, if any>
 
-Documentation
--------------
+## Documentation
 
 <Documentation for the feature>
 
 TBD
 
-Status
-------
+## Status
 
 TBD
 
-Comments and Discussion
------------------------
+## Comments and Discussion
 
 <Follow here>

@@ -1,42 +1,36 @@
-Goal
-----
+# Split Network
+
+## Goal
 
 Better support for multiple networks, especially front-end vs. back-end.
 
-Summary
--------
+## Summary
 
 GlusterFS generally expects that all clients and servers use a common set of network names and/or addresses. For many users, having a separate network exclusively for servers is highly desirable for both performance reasons (segregating administrative traffic and/or second-hop NFS traffic from ongoing user I/O) and security reasons (limiting administrative access to the private network). While such configurations can already be created with routing/iptables trickery, full and explicit support would be a great improvement.
 
-Owners
-------
+## Owners
 
 Jeff Darcy <jdarcy@redhat.com>
 
-Current status
---------------
+## Current status
 
 Proposed, awaiting summit for approval.
 
-Related Feature Requests and Bugs
----------------------------------
+## Related Feature Requests and Bugs
 
 One proposal for the high-level syntax and semantics was made [on the mailing list](http://www.gluster.org/pipermail/gluster-users/2014-November/019463.html).
 
-Detailed Description
---------------------
+## Detailed Description
 
 At the very least, we need to be able to define and keep track of multiple names/addresses for the same node, one used on the back-end network e.g. for "peer probe" and and NFS and the other used on the front-end network by native-protocol clients. The association can be done via the node UUID, but we still need a way for the user to specify which name/address is to be used for which purpose.
 
 Future enhancements could include multiple front-end (client) networks, and network-specific access control.
 
-Benefit to GlusterFS
---------------------
+## Benefit to GlusterFS
 
 More flexible network network topologies, potentially enhancing performance and/or security for some deployments.
 
-Scope
------
+## Scope
 
 ### Nature of proposed change
 
@@ -68,8 +62,7 @@ See [nature of proposed change](#Nature_of_proposed_change "wikilink").
 
 See [nature of proposed change](#Nature_of_proposed_change "wikilink").
 
-How To Test
------------
+## How To Test
 
 Set up a physical configuration with separate front-end and back-end networks.
 
@@ -79,28 +72,23 @@ Mount a volume using each of the several volfiles that result, and generate some
 
 Verify that the traffic is actually on the network appropriate to that mount type.
 
-User Experience
----------------
+## User Experience
 
 By default, nothing changes. If and only if a user wants to set up a more "advanced" split-network configuration, they'll have new tools allowing them to do that without having to "step outside" to mess with routing tables etc.
 
-Dependencies
-------------
+## Dependencies
 
 None.
 
-Documentation
--------------
+## Documentation
 
 New documentation will be needed at both the conceptual and detail levels, describing how (and why?) to set up a split-network configuration.
 
-Status
-------
+## Status
 
 In design.
 
-Comments and Discussion
------------------------
+## Comments and Discussion
 
 Some use-cases in [Bug 764850](https://bugzilla.redhat.com/764850). Feedback requested. Please jump in.
 

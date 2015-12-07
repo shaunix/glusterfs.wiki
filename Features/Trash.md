@@ -1,39 +1,34 @@
-Feature
--------
+# Trash translator for GlusterFS
+
+## Feature
 
 Trash translator for GlusterFS
 
-Summary
--------
+## Summary
 
 This feature will enable user to temporarily store deleted files from GlusterFS for a specified time period.
 
-Owners
-------
+## Owners
 
 Anoop C S <achiraya@redhat.com>
 
 Jiffin Tony Thottan <jthottan@redhat.com>
 
-Current status
---------------
+## Current status
 
 In the present scenario deletion by a user results in permanent removal of a file from the storage pool. An incompatible translator code for trash is currently available as part of codebase. On the other side gluster cli lacks a volume set option to load the trash translator in volume graph.
 
-Detailed Description
---------------------
+## Detailed Description
 
 Trash is a desired feature for users who accidentally delete some files and may need to get back those in near future. Currently, GlusterFS codebase includes a translator for trash which is not compatible with the current version and so is not usable by users. Trash feature is planned to be implemented as a separate directory in every single brick inside a volume. This would be achieved by a volume set option from gluster cli.
 
 A file can only be deleted when all hard links to it has been completely removed. This feature can be extended to operations like truncation where we need to retain the original file.
 
-Benefit to GlusterFS
---------------------
+## Benefit to GlusterFS
 
 With the implementation of trash, accidental deletion of files can be easily avoided.
 
-Scope
------
+## Scope
 
 ### Nature of proposed change
 
@@ -75,8 +70,7 @@ Self-healing must avoid the chance of re-creating a file which was deleted from 
 
 This feature can enhance the restoring of files to previous locations through gluster cli with the help of extended attributes residing along with the file.
 
-How To Test
------------
+## How To Test
 
 Functionality of this trash translator can be checked by the file operations deletion and truncation or using gluster internal operations like self heal and rebalance.
 
@@ -114,27 +108,22 @@ Steps :
 
 11.) Check whether other options for trash translator such as eliminate pattern and maxium file size is working or not.
 
-User Experience
----------------
+## User Experience
 
 Users can access files which were deleted accidentally or intentionally and can review the original file which was truncated.
 
-Dependencies
-------------
+## Dependencies
 
 None
 
-Documentation
--------------
+## Documentation
 
 None
 
-Status
-------
+## Status
 
 Under review
 
-Comments and Discussion
------------------------
+## Comments and Discussion
 
 Follow here

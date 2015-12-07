@@ -1,39 +1,34 @@
+# Archipelago Integration
+
 ([Back to 3.6 planning page](Planning36 "wikilink")?)
 
-Feature
--------
+## Feature
 
 **Archipelago Integration**
 
-Summary
--------
+## Summary
 
 This proposal is regarding adding support in libgfapi for better integration with archipelago.
 
-Owners
-------
+## Owners
 
 Vijay Bellur <vbellur@redhat.com>
 
-Current status
---------------
+## Current status
 
 Work in progress
 
-Detailed Description
---------------------
+## Detailed Description
 
 Please refer to discussion at:
 
 <http://lists.nongnu.org/archive/html/gluster-devel/2013-12/msg00011.html>
 
-Benefit to GlusterFS
---------------------
+## Benefit to GlusterFS
 
 More interfaces in libgfapi.
 
-Scope
------
+## Scope
 
 To be explained better.
 
@@ -65,30 +60,25 @@ No impact
 
 No impact
 
-How To Test
------------
+## How To Test
 
 TBD
 
-User Experience
----------------
+## User Experience
 
 TBD
 
-Dependencies
-------------
+## Dependencies
 
 TBD
 
-Documentation
--------------
+## Documentation
 
 TBD
 
-Status
-------
+## Status
 
 In development
 
-Comments and Discussion
------------------------
+## Comments and Discussion
+

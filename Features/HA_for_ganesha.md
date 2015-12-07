@@ -1,31 +1,27 @@
-Feature
--------
+# HA support for NFS-ganesha.
+
+## Feature
 
 HA support for NFS-ganesha.
 
-Summary
--------
+## Summary
 
 Automated resource monitoring and fail-over of the ganesha.nfsd in a cluster of GlusterFS and NFS-Ganesha servers.
 
-Owners
-------
+## Owners
 
 Kaleb Keithley
 
-Current status
---------------
+## Current status
 
 Implementation is in progress.
 
-Related Feature Requests and Bugs
----------------------------------
+## Related Feature Requests and Bugs
 
 -   [Gluster CLI for Ganesha](Features/Gluster_CLI_for_ganesha "wikilink")
 -   [Upcall Infrastructure](Features/Upcall-infrastructure "wikilink")
 
-Detailed Description
---------------------
+## Detailed Description
 
 The implementation uses the Corosync and Pacemaker HA solution. The implementation consists of three parts, 1) a script for setup and teardown of the clustering, 2) three new Pacemaker resource agent files, and 3) use of the existing IPaddr and Dummy Pacemaker resource agents for handling a floating Virtual IP address (VIP) and putting the ganesha.nfsd into Grace.
 
@@ -41,13 +37,11 @@ IPaddr and Dummy resource agents are created on each node in the cluster. Each I
 
 N.B. Originally fail-back was outside the scope for the Everglades release. After a redesign we got fail-back for free. If the ganesha.nfsd is restarted on a node its virtual IP will automatically fail back.
 
-Benefit to GlusterFS
---------------------
+## Benefit to GlusterFS
 
 GlusterFS is expected to be a common storage medium for NFS-Ganesha NFSv4 storage solutions. GlusterFS has its own built-in HA feature. NFS-Ganesha will ultimately support pNFS, a cluster-aware version of NFSv4, but does not have its own HA functionality. This will allow users to deploy HA NFS-Ganesha.
 
-Scope
------
+## Scope
 
 TBD
 
@@ -83,27 +77,22 @@ None
 
 None
 
-How To Test
------------
+## How To Test
 
 TBD
 
-User Experience
----------------
+## User Experience
 
 The user experiences is intended to be as seamless and invisible as possible. There are a few new CLI commands added that will invoke the setup script. The Corosync/Pacemaker setup takes about 15-30 seconds on a four node cluster, so there is a short delay between invoking the CLI and the cluster being ready.
 
-Dependencies
-------------
+## Dependencies
 
 GlusterFS CLI and Upcall Infrastructure (see related features).
 
-Documentation
--------------
+## Documentation
 
 <Status of development - Design Ready, In development, Complete> In development
 
-Comments and Discussion
------------------------
+## Comments and Discussion
 
 The feature page is not complete as yet. This will be updated regularly.

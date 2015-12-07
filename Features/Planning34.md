@@ -1,5 +1,6 @@
-UPDATE
-------
+# Planning 3.4
+
+## UPDATE
 
 Please see the [3.4 Features Page](Features34 "wikilink") for a list of features that will make it into 3.4.
 
@@ -9,8 +10,7 @@ Everything below is solely for historical and archival purposes.
 
 -   [Patches to accept or prune](PatchPruning "wikilink") - this is a running list of patches to accept and merge for 3.4 or wait for 3.5. See [this link](http://www.gluster.org/glusterfs-3-4-planning/) for live updates to the etherpad.
 
-Planning for GlusterFS 3.4
---------------------------
+## Planning for GlusterFS 3.4
 
 Preliminary list of things we want to implement.
 
@@ -62,8 +62,7 @@ Nice to have means "we'd love to implement this for 3.4, but chances are it will
 -   [Split-network configurations](Features/SplitNetwork "wikilink")
 -   [Server Quorum](Features/Server-quorum "wikilink")
 
-Proposing New Features
-----------------------
+## Proposing New Features
 
 New features should follow the template proposed here:
 

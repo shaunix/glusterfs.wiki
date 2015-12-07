@@ -1,30 +1,26 @@
-Feature
--------
+# Share from snapshot
+
+## Feature
 
 This feature requests ability to create new share (gluster volume or subdir) from snapshot
 
-Summary
--------
+## Summary
 
 Provide ability to create a new share (gluster volume or subdir depending on how gluster volume is exposed to end user) from a existing snapshot
 
-Owners
-------
+## Owners
 
 Deepak C Shetty
 
-Current status
---------------
+## Current status
 
 Feature proposed
 
-Usecase
--------
+## Usecase
 
 Openstack Manila has semantics of creating a new share (from scratch or from snapshot) and hence this feature request.
 
-Detailed Description
---------------------
+## Detailed Description
 
 NOTE: 'share' here would mean a gluster volume or a subdir inside a volume (depending on what is used to export a share as seen by openstack user).
 
@@ -32,13 +28,11 @@ Openstack in general has a concept of creating snapshot and then creating a new 
 
 In general too, snaps are created to be used as golden images/shares which are then used to create new images/shares to give out to different user/tenants for them to use.
 
-Benefit to GlusterFS
---------------------
+## Benefit to GlusterFS
 
 Better fitment into openstack usecase.
 
-Scope
------
+## Scope
 
 gluster snapshot improvement
 
@@ -64,30 +58,24 @@ User has ability to create new share from snapshot
 
 New cli to create a gluster volume from snapshot
 
-How To Test
------------
+## How To Test
 
 Use the CLI volume set option and/or REST APIs as applicable
 
-User Experience
----------------
+## User Experience
 
 See \`Implications on presentation layer\` above
 
-Dependencies
-------------
+## Dependencies
 
 None
 
-Documentation
--------------
+## Documentation
 
 ---
 
-Status
-------
+## Status
 
-Comments and Discussion
------------------------
+## Comments and Discussion
 
 ---

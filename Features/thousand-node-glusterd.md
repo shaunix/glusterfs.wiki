@@ -1,32 +1,28 @@
-Goal
-----
+# Thousand-node scalability for glusterd
+
+## Goal
 
 Thousand-node scalability for glusterd
 
-Summary
-=======
+## Summary
 
 This "feature" is really a set of infrastructure changes that will enable glusterd to manage a thousand servers gracefully.
 
-Owners
-======
+## Owners
 
 Krishnan Parthasarathi <kparthas@redhat.com>
 
 Jeff Darcy <jdarcy@redhat.com>
 
-Current status
-==============
+## Current status
 
 Proposed, awaiting summit for approval.
 
-Related Feature Requests and Bugs
-=================================
+## Related Feature Requests and Bugs
 
 N/A
 
-Detailed Description
-====================
+## Detailed Description
 
 There are three major areas of change included in this proposal.
 
@@ -40,71 +36,57 @@ There are three major areas of change included in this proposal.
 
 -   Replace the current system of replicating configuration data on all servers (providing practically no guarantee of consistency if one is absent during a configuration change) with storage of configuration data in the monitor cluster.
 
-Benefit to GlusterFS
-====================
+## Benefit to GlusterFS
 
 Scaling of our management plane to 1000+ nodes, enabling competition with other projects such as HDFS or Ceph which already have or claim such scalability.
 
-Scope
-=====
+## Scope
 
-Nature of proposed change
--------------------------
+### Nature of proposed change
 
 Functionality very similar to what we need in the monitor cluster already exists in some of the Raft implementations, notably [etcd](https://github.com/coreos/etcd). Such a component could provide the services described above to a modified glusterd running on each server. The changes to glusterd would mostly consist of removing the current heartbeat and config-storage code, replacing it with calls into (and callbacks from) the monitor cluster.
 
-Implications on manageability
------------------------------
+### Implications on manageability
 
 Enabling/starting monitor daemons on those few nodes that have them must be done separately from starting glusterd. Since the changes mostly are to how each glusterd interacts with others and with its own local storage back end, interactions with the CLI or with glusterfsd need not change.
 
-Implications on presentation layer
-----------------------------------
+### Implications on presentation layer
 
 N/A
 
-Implications on persistence layer
----------------------------------
+### Implications on persistence layer
 
 N/A
 
-Implications on 'GlusterFS' backend
------------------------------------
+### Implications on 'GlusterFS' backend
 
 N/A
 
-Modification to GlusterFS metadata
-----------------------------------
+### Modification to GlusterFS metadata
 
 The monitor daemons need space for their data, much like that currently maintained in /var/lib/glusterd currently.
 
-Implications on 'glusterd'
---------------------------
+### Implications on 'glusterd'
 
 Drastic. See sections above.
 
-How To Test
-===========
+## How To Test
 
 A new set of tests for the monitor-cluster functionality will need to be developed, perhaps derived from those for the external project if we adopt one. Most tests related to our multi-node testing facilities (cluster.rc) will also need to change. Tests which merely invoke the CLI should require little if any change.
 
-User Experience
-===============
+## User Experience
 
 Minimal change.
 
-Dependencies
-============
+## Dependencies
 
 A mature/stable enough implementation of Raft or a similar protocol. Failing that, we'd need to develop our own service along similar lines.
 
-Documentation
-=============
+## Documentation
 
 TBD.
 
-Status
-======
+## Status
 
 In design.
 
@@ -120,5 +102,4 @@ Though the discussion has become passive, the question is whether we choose to i
   
 This has limitations due to the circular dependency making it infeasible.
 
-Comments and Discussion
-=======================
+## Comments and Discussion

@@ -1,25 +1,22 @@
-Feature
--------
+# Exports and Netgroups Authentication for NFS
+
+## Feature
 
 Exports and Netgroups Authentication for NFS
 
-Summary
--------
+## Summary
 
 This feature adds Linux-style exports & netgroups authentication to Gluster's NFS server. More specifically, this feature allows you to restrict access to specific clients & netgroups for both Gluster volumes and subdirectories within Gluster volumes.
 
-Owners
-------
+## Owners
 
 Shreyas Siravara, Richard Wareing
 
-Current Status
---------------
+## Current Status
 
 Today, Gluster can restrict access to volumes through simple IP list. This feature makes that capability more scalable by allowing large lists of IPs to be managed through a netgroup. It also allows more granular permission handling on volumes.
 
-Related Feature Requests and Bugs
----------------------------------
+## Related Feature Requests and Bugs
 
 -   [Bug 1143880](https://bugzilla.redhat.com/1143880): Exports and Netgroups Authentication for Gluster NFS mount
 
@@ -34,18 +31,15 @@ Patches ([Gerrit link](http://review.gluster.org/#/q/project:glusterfs+branch:ma
 -   [\#7](http://review.gluster.org/9364): glusterd: add new NFS options for exports/netgroups and related caching
 -   [\#8](http://review.gluster.org/9365): glusterfsd: add "print-netgroups" and "print-exports" command
 
-Detailed Description
---------------------
+## Detailed Description
 
 This feature allows users to restrict access to Gluster volumes (and subdirectories within a volume) to specific IPs (exports authentication) or a netgroup (netgroups authentication), or a combination of both.
 
-Benefit to GlusterFS
---------------------
+## Benefit to GlusterFS
 
 This is a scalable security model and allows more granular permissions.
 
-Scope
------
+## Scope
 
 ### Nature of proposed change
 
@@ -75,32 +69,26 @@ No modifications.
 
 Adds a few configuration options to NFS to tweak the authentication model.
 
-How To Test
------------
+## How To Test
 
 Restrict some volume in the exports file to some IP, turn on the authentication through the Gluster CLI and see mounts/file-operations denied (or authorized depending on your setup).
 
-User Experience
----------------
+## User Experience
 
 Authentication can be toggled through the command line.
 
-Dependencies
-------------
+## Dependencies
 
 No external dependencies.
 
-Documentation
--------------
+## Documentation
 
 TBD
 
-Status
-------
+## Status
 
 Feature complete, currently testing & working on enhancements.
 
-Comments and Discussion
------------------------
+## Comments and Discussion
 
 TBD

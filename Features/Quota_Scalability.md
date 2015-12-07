@@ -1,39 +1,34 @@
+# Quota Scalability
+
 ([Back to 3.5 planning page](Planning35 "wikilink"))
 
-Feature
--------
+## Feature
 
 Quota Scalability
 
-Summary
--------
+## Summary
 
 Support upto 65536 quota configurations per volume.
 
-Owners
-------
+## Owners
 
 Krishnan Parthasarathi
 
 Vijay Bellur
 
-Current status
---------------
+## Current status
 
 Current implementation of Directory Quota cannot scale beyond a few hundred configured limits per volume. The aim of this feature is to support upto 65536 quota configurations per volume.
 
-Detailed Description
---------------------
+## Detailed Description
 
 TBD
 
-Benefit to GlusterFS
---------------------
+## Benefit to GlusterFS
 
 More quotas can be configured in a single volume thereby leading to support GlusterFS for use cases like home directory.
 
-Scope
------
+## Scope
 
 ### Nature of proposed change
 
@@ -67,30 +62,24 @@ None
 
 - New file based configuration persistence
 
-How To Test
------------
+## How To Test
 
 TBD
 
-User Experience
----------------
+## User Experience
 
 TBD
 
-Dependencies
-------------
+## Dependencies
 
 None
 
-Documentation
--------------
+## Documentation
 
 TBD
 
-Status
-------
+## Status
 
 In development
 
-Comments and Discussion
------------------------
+## Comments and Discussion

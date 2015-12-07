@@ -1,27 +1,24 @@
-Goal
-----
+# New-style Replication
+
+## Goal
 
 More partition-tolerant replication, with higher performance for most use cases.
 
-Summary
--------
+## Summary
 
 NSR is a new synchronous replication translator, complementing or perhaps some day replacing AFR.
 
-Owners
-------
+## Owners
 
 Jeff Darcy <jdarcy@redhat.com>
 
 Venky Shankar <vshankar@redhat.com>
 
-Current status
---------------
+## Current status
 
 Design and prototype (nearly) complete, implementation beginning.
 
-Related Feature Requests and Bugs
----------------------------------
+## Related Feature Requests and Bugs
 
 [AFR bugs related to "split brain"](https://bugzilla.redhat.com/buglist.cgi?classification=Community&component=replicate&list_id=3040567&product=GlusterFS&query_format=advanced&short_desc=split&short_desc_type=allwordssubstr)
 
@@ -29,8 +26,7 @@ Related Feature Requests and Bugs
 
 (Both lists are undoubtedly partial because not all bugs in these areas using these specific words. In particular, "GFID mismatch" bugs are really a kind of split brain, but aren't represented.)
 
-Detailed Description
---------------------
+## Detailed Description
 
 NSR is designed to have the following features.
 
@@ -48,16 +44,13 @@ NSR is designed to have the following features.
 
 -   Newer, smaller codebase - reduces technical debt, enables higher replica counts, more informative status reporting and logging, and other future features (e.g. ordered asynchronous replication).
 
-Benefit to GlusterFS
-====================
+## Benefit to GlusterFS
 
 Faster, more robust, more manageable/maintainable replication.
 
-Scope
-=====
+## Scope
 
-Nature of proposed change
--------------------------
+### Nature of proposed change
 
 At least two new translators will be necessary.
 
@@ -67,58 +60,47 @@ At least two new translators will be necessary.
 
 -   A server-side translator to handle the "heavy lifting" of replication, recovery, etc.
 
-Implications on manageability
------------------------------
+### Implications on manageability
 
 At a high level, commands to enable, configure, and manage NSR will be very similar to those already used for AFR. At a lower level, the options affecting things things like quorum, consistency, and placement of journals will all be completely different.
 
-Implications on presentation layer
-----------------------------------
+### Implications on presentation layer
 
 Minimal. Most changes will be to simplify or remove special handling for AFR's unique behavior (especially around lookup vs. self-heal).
 
-Implications on persistence layer
----------------------------------
+### Implications on persistence layer
 
 N/A
 
-Implications on 'GlusterFS' backend
------------------------------------
+### Implications on 'GlusterFS' backend
 
 The journal for each brick in an NSR volume might (for performance reasons) be placed on one or more local volumes other than the one containing the brick's data. Special requirements around AIO, fsync, etc. will be less than with AFR.
 
-Modification to GlusterFS metadata
-----------------------------------
+### Modification to GlusterFS metadata
 
 NSR will not use the same xattrs as AFR, reducing the need for larger inodes.
 
-Implications on 'glusterd'
---------------------------
+### Implications on 'glusterd'
 
 Volgen must be able to configure the client-side and server-side parts of NSR, instead of AFR on the client side and index (which will no longer be necessary) on the server side. Other interactions with glusterd should remain mostly the same.
 
-How To Test
-===========
+## How To Test
 
 Most basic AFR tests - e.g. reading/writing data, killing nodes, starting/stopping self-heal - would apply to NSR as well. Tests that embed assumptions about AFR xattrs or other internal artifacts will need to be re-written.
 
-User Experience
-===============
+## User Experience
 
 Minimal change, mostly related to new options.
 
-Dependencies
-============
+## Dependencies
 
 NSR depends on a cluster-management framework that can provide membership tracking, leader election, and robust consistent key/value data storage. This is expected to be developed in parallel as part of the glusterd-scalability feature, but can be implemented (in simplified form) within NSR itself if necessary.
 
-Documentation
-=============
+## Documentation
 
 TBD.
 
-Status
-======
+## Status
 
 Some parts of earlier implementation updated to current tree, others in the middle of replacement.
 
@@ -144,8 +126,7 @@ Some parts of earlier implementation updated to current tree, others in the midd
 
 -   [New data-logging translator](https://forge.gluster.org/~jdarcy/glusterfs-core/jdarcys-glusterfs-data-logging)
 
-Comments and Discussion
-=======================
+## Comments and Discussion
 
 My biggest concern with journal-based replication comes from my previous use of DRBD. They do an "activity log"[1] which sounds like the same basic concept. Once that log filled, I experienced cascading failure. When the journal can be filled faster than it's emptied this could cause the problem I experienced.
 

@@ -1,5 +1,6 @@
-Features for GlusterFS 3.4
---------------------------
+# Features 3.4
+
+## Features for GlusterFS 3.4
 
 [WORM (write once read many)](Features/worm "wikilink")
 

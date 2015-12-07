@@ -1,10 +1,10 @@
-Feature
--------
+# Hooks
+
+## Feature
 
 **Hooks** - Volume lifecycle extensions.
 
-Summary
--------
+## Summary
 
 Enables users to run custom scripts on certain *events*. **Events** can be thought of as points in the execution of volume commands like create, start, stop, add-brick, remove-brick, set etc. Each of the above volume commands have two points in time during their execution namely *pre* and *post*.
 
@@ -12,20 +12,17 @@ Enables users to run custom scripts on certain *events*. **Events** can be thoug
 
 **Post** refers to the point in time just after the corresponding volume command has taken effect on a peer.
 
-Owners
-------
+## Owners
 
 Vijay Bellur (vbellur@redhat.com)
 
 Krishnan Parthasarathi (kparthas@redhat.com)
 
-Current status
---------------
+## Current status
 
 A working version is part of the codebase. See <https://bugzilla.redhat.com/show_bug.cgi?id=806996> for patches that have already gone into implementing Hooks feature.
 
-Detailed Description
---------------------
+## Detailed Description
 
 glusterd didn't have a mechanism by which users could perform 'administrative tasks' before and after the successful completion of a gluster command. The interface planned would be similar to init scripts, where there would be a collection of scripts present under a 'special' directory that would be executed on an 'event'.
 
@@ -63,13 +60,11 @@ t4 - commit operation corresponding to the volume command
 t5 - post event
 `
 
-Benefit to GlusterFS
---------------------
+## Benefit to GlusterFS
 
 Allows users to customise their deployments of volumes to suit their needs via the Hooks mechanism without having to expect glusterd to be aware of their specific needs.
 
-Scope
------
+## Scope
 
 ### Nature of proposed change
 
@@ -105,8 +100,7 @@ event can be one of create, start, stop, add-brick, remove-brick, set
 
 Glusterd iterates over executables (subject to naming conventions) that are placed under the <event>/{pre, post} before and after the commit stage of a gluster volume 'transaction' in each peer (glusterd).
 
-How To Test
------------
+## How To Test
 
 See [\#Schematic representation](#Schematic_representation "wikilink") for functional spec of the runtime. Need to verify if the order of events being 'triggered' are same as explained in the schematic.
 
@@ -116,25 +110,20 @@ Other properties of the runtime that needs to be checked are:
 
 - Order of execution hook-scripts.
 
-User Experience
----------------
+## User Experience
 
 ` No perceivable change in the glusterd cli.`
 
-Dependencies
-------------
+## Dependencies
 
 ` N/A`
 
-Documentation
--------------
+## Documentation
 
 ` `<Documentation for the feature>
 
-Status
-------
+## Status
 
 `Ready.`
 
-Comments and Discussion
------------------------
+## Comments and Discussion

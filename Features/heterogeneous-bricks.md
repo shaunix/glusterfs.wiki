@@ -1,29 +1,26 @@
-Feature
--------
+# Heterogeneous bricks
+
+## Feature
 
 Support heterogeneous (different size) bricks.
 
-Summary
--------
+## Summary
 
 DHT is currently very naive about brick sizes, assigning equal "weight" to each brick/subvolume for purposes of placing new files even though the bricks might actually have different sizes. It would be better if DHT assigned greater weight (i.e. would create more files) on bricks with more total or free space.
 
 This proposal came out of a [mailing-list discussion](http://www.gluster.org/pipermail/gluster-users/2014-January/038638.html)
 
-Owners
-------
+## Owners
 
 -   Raghavendra G (rgowdapp@redhat.com)
 
-Current status
---------------
+## Current status
 
 There is a [script](https://github.com/gluster/glusterfs/blob/master/extras/rebalance.py) representing much of the necessary logic, using DHT's "custom layout" feature and other tricks.
 
 The most basic kind of heterogeneous-brick-friendly rebalancing has been implemented. [patch](http://review.gluster.org/#/c/8020/)
 
-Detailed Description
---------------------
+## Detailed Description
 
 There should be (at least) three options:
 
@@ -39,15 +36,13 @@ There should be (at least) three options:
 
 The last option is useful for those who expand a volume by adding bricks and intend to let the system "rebalance automatically" by directing new files to the new bricks, without migrating any old data. Once the appropriate weights have been calculated, the rebalance command should apply the results recursively to all directories within the volume (except those with custom layouts) and DHT should assign layouts to new directories in accordance with the same weights.
 
-Benefit to GlusterFS
---------------------
+## Benefit to GlusterFS
 
 Better support for adding new bricks that are a different size than the old, which is common as disk capacity tends to improve with each generation (as noted in the ML discussion).
 
 Better support for adding capacity without an expensive (data-migrating) rebalance operation.
 
-Scope
------
+## Scope
 
 This will involve changes to all current rebalance code - CLI, glusterd, DHT, and probably others.
 
@@ -75,8 +70,7 @@ Same as previous.
 
 New fields in rebalance-related RPCs.
 
-How To Test
------------
+## How To Test
 
 For each policy:
 
@@ -102,25 +96,20 @@ For each policy:
 
 1.  Verify that the distribution of new files matches what is expected for the given policy.
 
-User Experience
----------------
+## User Experience
 
 New options for the "rebalance" command.
 
-Dependencies
-------------
+## Dependencies
 
 None.
 
-Documentation
--------------
+## Documentation
 
 TBD
 
-Status
-------
+## Status
 
 Original author has abandoned this change. If anyone else wants to make a \*positive\* contribution to fix a long-standing user concern, feel free.
 
-Comments and Discussion
------------------------
+## Comments and Discussion

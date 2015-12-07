@@ -1,40 +1,34 @@
-Feature
--------
+# Geo-replication at File Granularity
+
+## Feature
 
 This feature requests ability to support GlusterFS geo replication at file granularity
 
-Summary
--------
+## Summary
 
 Currently we only support geo-rep at volume level, which doesn't fit the openstack usecase, hence the request for file granularity support
 
-Owners
-------
+## Owners
 
 Deepak C Shetty
 
-Current status
---------------
+## Current status
 
 Feature proposed
 
-Usecase
--------
+## Usecase
 
 Volumes in openstack cinder map to files in gluster. Hence we need gluster geo-rep at file granularity to support Cinder volume replication and consistency group (CG) usecase.
 
-Detailed Description
---------------------
+## Detailed Description
 
 Volume replication is gaining traction in Cinder community with IBM leading the implementation. Cinder also has plans to introduce Consistency Groups (CG) and allow replication across a CG (needs more study here). At a coarse level this maps to having ability in gluster to provide geo-rep for a file or set of files. Today we have geo-rep at volume granularity only, which doesn't help fit the semantics of openstack Cinder usecase.
 
-Benefit to GlusterFS
---------------------
+## Benefit to GlusterFS
 
 Better fitment into openstack usecase.
 
-Scope
------
+## Scope
 
 Geo-rep
 
@@ -58,30 +52,24 @@ Ability to support geo-rep at file(s) granularity
 
 ### Implications on 'glusterd'
 
-How To Test
------------
+## How To Test
 
 Use the CLI volume set option and/or REST APIs as applicable
 
-User Experience
----------------
+## User Experience
 
 See \`Implications on presentation layer\` above
 
-Dependencies
-------------
+## Dependencies
 
 None
 
-Documentation
--------------
+## Documentation
 
 ---
 
-Status
-------
+## Status
 
-Comments and Discussion
------------------------
+## Comments and Discussion
 
 ---

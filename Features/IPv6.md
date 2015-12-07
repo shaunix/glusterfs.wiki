@@ -1,6 +1,8 @@
+# IPv6
+
 When you are interested in working on this feature, please copy the contents of the [Feature Template](Features/Feature_Template "wikilink") into this page and complete the text.
 
-### Proposal Summary
+## Proposal Summary
 
 IPv6 should work without any special configurations. It should be possible to run Gluster in a IPv6-only network, or with a mix of IPv6-only and Dual-Stack (IPv4 + IPv6) servers.
 

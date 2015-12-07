@@ -1,5 +1,6 @@
-GlusterFS 3.5 Release
----------------------
+# Planning 3.5
+
+## GlusterFS 3.5 Release
 
 Tentative Dates:
 
@@ -7,8 +8,7 @@ Tentative Dates:
 
 17th Apr, 2014 - 3.5.0 GA
 
-GlusterFS 3.5
--------------
+## GlusterFS 3.5
 
 ### Features in 3.5.0
 
@@ -25,7 +25,6 @@ GlusterFS 3.5
 -   Changelog based parallel geo-replication
 -   Improved block device translator
 
-Proposing New Features
-----------------------
+## Proposing New Features
 
 New feature proposals should be built using the New Feature Template in the GlusterFS 3.7 planning page

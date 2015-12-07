@@ -1,29 +1,26 @@
+# Rebalance and Remove-brick Status/Stop statistic in better way.
+
 ([Back to 3.5 planning page](Planning35 "wikilink"))
 
-Feature
--------
+## Feature
 
 Rebalance and Remove-brick Status/Stop statistic in better way.
 
-Summary
--------
+## Summary
 
 This Feature Regarding the separation of status statistics of Rebalance and Remove-brick in a better way.
 
-Owners
-------
+## Owners
 
 Gaurav Kumar Garg <ggarg@redhat.com>
 
-Current status
---------------
+## Current status
 
 Currently when user start rebalance operation after that if user start remove-brick operation then status statistics of previous rebalance operation replaced by remove-brick status statistics. Same behaviour is observed with first starting remove-brick operation then starting rebalance operation.
 
 Currently when the user executes the Rebalance or a Remove-brick start command and consequently executes the Rebalance/Remove brick Stop command, then executing the rebalance or remove-brick status command fails to display the statistics of the rebalance or remove-brick status.
 
-Detailed Description
---------------------
+## Detailed Description
 
 Both the rebalance and remove-brick operations use the same "rebal" structure for storing remove-brick and rebalance status statistics.
 
@@ -47,13 +44,11 @@ Upon executing the remove-brick stop/status command:
 
 2. glusterd uses “ glusterd\_rebalance\_t rebal; “ object for storing statistics of rebalance and remove-brick. It retains rebalance or remove-brick status information in “rebal” object until user will start new rebalance or remove-brick task. If user issue rebalance on volume then it will store statistics of rebalance in volinfo object. And if user again issue remove-brick task then it will clear previous statistics of rebalance in “volinfo.rebal” object and store fresh statistics of remove-brick status.
 
-Benefit to GlusterFS
---------------------
+## Benefit to GlusterFS
 
 <Describe Value additions to GlusterFS>
 
-Scope
------
+## Scope
 
 ### Nature of proposed change
 
@@ -83,32 +78,26 @@ Scope
 
 <persistent store, configuration changes, brick-op...>
 
-How To Test
------------
+## How To Test
 
 <Description on Testing the feature>
 
-User Experience
----------------
+## User Experience
 
 <Changes in CLI, effect on User experience...>
 
-Dependencies
-------------
+## Dependencies
 
 <Dependencies, if any>
 
-Documentation
--------------
+## Documentation
 
 <Documentation for the feature>
 
-Status
-------
+## Status
 
 <Status of development - Design Ready, In development, Completed>
 
-Comments and Discussion
------------------------
+## Comments and Discussion
 
 <Follow here>

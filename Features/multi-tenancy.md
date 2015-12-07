@@ -1,5 +1,4 @@
-Multi-tenancy
--------------
+# Multi-tenancy
 
 Possibilities for 3.4:
 
@@ -17,8 +16,7 @@ OR
     -   scalability is problematic
     -   gluster volumes not scalable
 
-the HekaFS way
---------------
+## the HekaFS way
 
 Concept of virtual volumes:
 
@@ -26,8 +24,7 @@ Concept of virtual volumes:
     -   can rebalance all virtual volumes from admin layer
     -   make rebalance take a set of volumes
 
-OpenShift Way
--------------
+## OpenShift Way
 
 Fully containerized - gears run multi-tenantly. Each node can have several gears, and users want to be able to create shared storage services for all of their gears.
 

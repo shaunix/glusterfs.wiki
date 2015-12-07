@@ -1,36 +1,32 @@
-Goal
-----
+# Data Classification
+
+## Goal
 
 Support tiering and other policy-driven (as opposed to pseudo-random) placement of files.
 
-Summary
--------
+## Summary
 
 "Data classification" is an umbrella term covering things: locality-aware data placement, SSD/disk or normal/deduplicated/erasure-coded data tiering, HSM, etc. They share most of the same infrastructure, and so are proposed (for now) as a single feature.
 
 NB this has also been referred to as "DHT on DHT" in various places, though "unify on DHT" might be more accurate.
 
-Owners
-------
+## Owners
 
 Dan Lambright <dlambrig@redhat.com>
 
 Joseph Fernandes <josferna@redhat.com>
 
-Current status
---------------
+## Current status
 
 Cache tiering under development upstream. Tiers may be added to existing volumes. Tiers are made up of bricks.
 
 Volume-granularity tiering has been prototyped (bugzilla \#9387) and merged in a branch (origin/fix\_9387) to the cache tiering forge project. This will allow existing volumes to be combined into a single one offering both functionality.
 
-Related Feature Requests and Bugs
----------------------------------
+## Related Feature Requests and Bugs
 
 N/A
 
-Detailed Description
---------------------
+## Detailed Description
 
 The basic idea is to layer multiple instances of a modified DHT translator on top of one another, each making placement/rebalancing decisions based on different criteria. The current consistent-hashing method is one possibility. Other possibilities involve matching file/directory characteristics to subvolume characteristics.
 
@@ -61,13 +57,11 @@ Some use cases:
 -   fast subvolume is backed up more frequently than slow tier.
 -   read caching only , good in cases where migration overhead is unacceptable
 
-Benefit to GlusterFS
---------------------
+## Benefit to GlusterFS
 
 By itself, data classification can be used to improve performance (by optimizing where "hot" files are placed) and security or regulatory compliance (by placing sensitive data only on the most secure storage). It also serves as an enabling technology for other enhancements by allowing users to combine more cost-effective or archivally oriented storage for the majority of their data with higher-performance storage to absorb the majority of their I/O load. This enabling effect applies e.g. to compression, deduplication, erasure coding, or bitrot detection.
 
-Scope
------
+## Scope
 
 ### Nature of proposed change
 
@@ -141,8 +135,7 @@ Finally, volgen must be able to convert these specifications into a correspondin
 
 Adding and removing tiers dynamically closely resembles the add and remove brick operations.
 
-How To Test
------------
+## How To Test
 
 Eventually, new tests will be needed to set up multi-layer hierarchies, create files/directories, issue rebalance commands etc. and ensure that files end up in the right place(s). Many of the tests are policy-specific, e.g. to test an HSM policy one must effectively change files' ages or access rates (perhaps artificially).
 
@@ -160,23 +153,19 @@ Automated tests are under development in the forge repository in file tier.t
 
 - Performance should not become substantially worse when the hot tier's bricks become full.
 
-User Experience
----------------
+## User Experience
 
 The hierarchical arrangement of bricks, with attributes and policies potentially at many levels, represents a fundamental change to the current "sea of identical bricks" model. Eventually, some commands that currently apply to whole volumes will need to be modified to work on sub-volume-level groups (or even individual bricks) as well.
 
 The cache tier must provide statistics on data migration.
 
-Dependencies
-------------
+## Dependencies
 
-Documentation
--------------
+## Documentation
 
 See below.
 
-Status
-------
+## Status
 
 Cache tiering implementation in progress for 3.7; some bits for more general DC also done (fix 9387).
 
@@ -190,5 +179,4 @@ Cache tiering implementation in progress for 3.7; some bits for more general DC 
 -   [d\_off changes to allow stacked DHTs](https://www.mail-archive.com/gluster-devel%40gluster.org/msg03155.html) (prototyped)
 -   [Video on the concept](https://www.youtube.com/watch?v=V4cvawIv1qA) Efficient Data Maintenance in GlusterFS using DataBases : Data Classification as the case study
 
-Comments and Discussion
------------------------
+## Comments and Discussion

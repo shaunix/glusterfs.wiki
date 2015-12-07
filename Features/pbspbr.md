@@ -1,37 +1,32 @@
-Feature
--------
+# pbspbr
+
+## Feature
 
 This feature provides a way of resolving split-brains based on policies from the gluster CLI.
 
-Summary
--------
+## Summary
 
 This feature provides a way of resolving split-brains based on policies. Goal is to give different commands to resolve split-brains using policies like 'choose a specific brick as source' and choose the biggest files as source etc.
 
-Owners
-------
+## Owners
 
 Ravishankar N
 
 Pranith Kumar Karampuri
 
-Current status
---------------
+## Current status
 
 Feature completed.
 
-Detailed Description
---------------------
+## Detailed Description
 
 Till now, if there is a split-brain manual intervention is required to resolve split-brain. But most of the times it so happens that files from particular brick are chosen as source or the files with bigger file size is chosen as source. This feature provides CLI that can be used to resolve the split-brains in the system at that moment using these policies.
 
-Benefit to GlusterFS
---------------------
+## Benefit to GlusterFS
 
 It improves manageability of resolving split-brains
 
-Scope
------
+## Scope
 
 ### Nature of proposed change
 
@@ -75,28 +70,23 @@ None
 
 None
 
-How To Test
------------
+## How To Test
 
 Create files in data and metadata split-brain. Accessing the files from clients gives EIO. Use the CLI commands to pick the source file and trigger heal After the CLI returns success, the files should be identical on the replica bricks and must be accessible again by the clients
 
-User Experience
----------------
+## User Experience
 
 New CLIs are introduced.
 
-Dependencies
-------------
+## Dependencies
 
 None
 
-Documentation
--------------
+## Documentation
 
 TODO: Add an md file in glusterfs/doc.
 
-Status
-------
+## Status
 
 Feature completed. Main and dependency patches:
 
@@ -104,7 +94,6 @@ Feature completed. Main and dependency patches:
 
 <http://review.gluster.org/9375> <http://review.gluster.org/9376> <http://review.gluster.org/9439>
 
-Comments and Discussion
------------------------
+## Comments and Discussion
 
 ---

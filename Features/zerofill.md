@@ -1,25 +1,22 @@
-Feature
--------
+# zerofill API for GlusterFS
+
+## Feature
 
 zerofill API for GlusterFS
 
-Summary
--------
+## Summary
 
 zerofill() API would allow creation of pre-allocated and zeroed-out files on GlusterFS volumes by offloading the zeroing part to server and/or storage (storage offloads use SCSI WRITESAME).
 
-Owners
-------
+## Owners
 
 Bharata B Rao, M. Mohankumar
 
-Current status
---------------
+## Current status
 
 Patch on gerrit: <http://review.gluster.org/5327>
 
-Detailed Description
---------------------
+## Detailed Description
 
 Add support for a new ZEROFILL fop. Zerofill writes zeroes to a file in the specified range. This fop will be useful when a whole file needs to be initialized with zero (could be useful for zero filled VM disk image provisioning or during scrubbing of VM disk images).
 
@@ -29,67 +26,55 @@ WRITESAME is a SCSI T10 command that takes a block of data as input and writes t
 
 The fop takes two arguments offset and size. It zeroes out 'size' number of bytes in an opened file starting from 'offset' position.
 
-Benefit to GlusterFS
---------------------
+## Benefit to GlusterFS
 
 Benefits GlusterFS in virtualization by providing the ability to quickly create pre-allocated and zeroed-out VM disk image by using server/storage off-loads.
 
 ### Scope
 
-Nature of proposed change
--------------------------
+## Nature of proposed change
 
 An FOP supported in libgfapi and FUSE.
 
-Implications on manageability
------------------------------
+## Implications on manageability
 
 None.
 
-Implications on presentation layer
-----------------------------------
+## Implications on presentation layer
 
 N/A
 
-Implications on persistence layer
----------------------------------
+## Implications on persistence layer
 
 N/A
 
-Implications on 'GlusterFS' backend
------------------------------------
+## Implications on 'GlusterFS' backend
 
 N/A
 
-Modification to GlusterFS metadata
-----------------------------------
+## Modification to GlusterFS metadata
 
 N/A
 
-Implications on 'glusterd'
---------------------------
+## Implications on 'glusterd'
 
 N/A
 
-How To Test
------------
+## How To Test
 
 Test server offload by measuring the time taken for creating a fully allocated and zeroed file on Posix backend.
 
 Test storage offload by measuring the time taken for creating a fully allocated and zeroed file on BD backend.
 
-User Experience
----------------
+## User Experience
 
 Fast provisioning of VM images when GlusterFS is used as a file system backend for KVM virtualization.
 
-Dependencies
-------------
+## Dependencies
 
 zerofill() support in BD backend depends on the new BD translator - <http://review.gluster.org/#/c/4809/>
 
-Documentation
--------------
+## Documentation
 
 This feature add support for a new ZEROFILL fop. Zerofill writes zeroes to a file in the specified range. This fop will be useful when a whole file needs to be initialized with zero (could be useful for zero filled VM disk image provisioning or during scrubbing of VM disk images).
 
@@ -148,7 +133,6 @@ The argument log is a file which we want to set for logging purpose and the thir
 
 As we can see there is a performance improvement of around 20% with this fop.
 
-Status
-------
+## Status
 
 Patch : <http://review.gluster.org/5327> Status : Merged

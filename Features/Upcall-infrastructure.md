@@ -1,10 +1,10 @@
-Feature
--------
+# Upcall Inrastructure
+
+## Feature
 
 Framework on the server-side, to handle certain state of the files accessed and send notifications to the clients connected.
 
-Summary
--------
+## Summary
 
 A generic and extensible framework, used to maintain states in the glusterfsd process for each of the files accessed (including the clients info doing the fops) and send notifications to the respective glusterfs clients incase of any change in that state.
 
@@ -17,34 +17,29 @@ Few of the use-cases (currently identified) of this infrastructure are:
 
 One of the initial consumers of this feature is NFS-ganesha.
 
-Owners
-------
+## Owners
 
 Soumya Koduri <skoduri@redhat.com>
 
 Poornima Gurusiddaiah <pgurusid@redhat.com>
 
-Current status
---------------
+## Current status
 
 -   Currently there is no such infra available in GlusterFS which can notify clients incase of any change in the file state.
 -   There is no support of lease and shared locks.
 
-Drawbacks
----------
+## Drawbacks
 
 -   NFS-ganesha cannot service as Multi-Head and have Active-Active HA support.
 -   NFS-ganesha cannot support NFSv4 delegations and Open share reservations.
 
-Related Feature Requests and Bugs
----------------------------------
+## Related Feature Requests and Bugs
 
 <http://www.gluster.org/community/documentation/index.php/Features/Gluster_CLI_for_ganesha>
 
 <http://www.gluster.org/community/documentation/index.php/Features/HA_for_ganesha>
 
-Detailed Description
---------------------
+## Detailed Description
 
 There are various scenarios which require server processes notify certain events/information to the clients connected to it (by means of callbacks). Few of such cases are
 
@@ -124,7 +119,7 @@ Whenever a client sends a fop, after processing the fop, in callback path, serve
   
 For eg - WRITE fop would result in change in size, atime, ctime, mtime attributes.
 
-###### Sequence diagram
+##### Sequence diagram
 
 
             -------------       ----------------------             ------------             -----------------------              -------------
@@ -397,8 +392,7 @@ Read-to-write lease upgrade is not supported currently.
 Heuristics  
 Have to maintain heuristics in Gluster as well to determine when to grant the lease/delegations.
 
-Benefit to GlusterFS
---------------------
+## Benefit to GlusterFS
 
 This feature is definitely needed to support NFS-Ganesha Multi-head and Active-Active HA support.
 
@@ -408,8 +402,7 @@ Along with it, this infra may potentially can be used for
 -   small-file performance improvements.
 -   pNFS support.
 
-Scope
------
+## Scope
 
 ### Nature of proposed change
 
@@ -459,21 +452,18 @@ None
 
 This infra is supported currently only when the new CLI option introduced to enable Ganesha is ON. May need to revisit on this incase if there are other consumers of this feature.
 
-How To Test
------------
+## How To Test
 
 -   Bring up Multi-head Ganesha servers.
 -   Test if the I/Os performed using one head are reflected on the another server.
 -   Test if delegations are granted and successfully recalled when needed.
 
-User Experience
----------------
+## User Experience
 
 -   This infra will be controlled by a tunable (currently 'nfs-ganesha.enable' option as it is the only consumer). If the option is off, fops will just pass through without any additional processing done.
 -   But incase if its ON, the consumers of this infra may see some performance hit due to the additional state maintained, processed and more RPCs sent over wire incase of notifications.
 
-Dependencies
-------------
+## Dependencies
 
 Gluster CLI to enable ganesha  
 It depends on the new [Gluster CLI option](http://www.gluster.org/community/documentation/index.php/Features/Gluster_CLI_for_ganesha) which is to be added to enable Ganesha.
@@ -527,8 +517,7 @@ At present, replay of locks by the client xlator seems to have been disabled.
 
 But when it is being enabled, we need to add support to replay lease-locks taken as well.
 
-Documentation
--------------
+## Documentation
 
 Sample upcall request structure sent to the clients-
 
@@ -614,8 +603,7 @@ List of fops which result in delegations/lease-lock recall are:
     remove
     rename
 
-Comments and Discussion
------------------------
+## Comments and Discussion
 
 ### TODO
 

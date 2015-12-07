@@ -1,21 +1,19 @@
-Feature
-=======
+# On-Wire Compression/Decompression
+
+## Feature
 
 On-Wire Compression/Decompression
 
-1. Summary
-==========
+## 1. Summary
 
 Translator to compress/decompress data in flight between client and server.
 
-2. Owners
-=========
+## 2. Owners
 
 -   Venky Shankar <vshankar@redhat.com>
 -   Prashanth Pai <ppai@redhat.com>
 
-3. Current Status
-=================
+## 3. Current Status
 
 Code has already been merged. Needs more testing.
 
@@ -26,8 +24,7 @@ TODO
 -   Make xlator pluggable to add support for other compression methods
 -   Add support for lz4 compression: <https://code.google.com/p/lz4/>
 
-4. Detailed Description
-=======================
+## 4. Detailed Description
 
 -   When a writev call occurs, the client compresses the data before sending it to server. On the server, compressed data is decompressed. Similarly, when a readv call occurs, the server compresses the data before sending it to client. On the client, the compressed data is decompressed. Thus the amount of data sent over the wire is minimized.
 
@@ -39,8 +36,7 @@ TODO
 
 -   During normal operation, this is the format of data sent over wire: <compressed-data> + trailer(8 bytes). The trailer contains the CRC32 checksum and length of original uncompressed data. This is used for validation.
 
-5. Usage
-========
+## 5. Usage
 
 Turning on compression xlator:
 
@@ -51,13 +47,11 @@ Configurable options:
 ` # gluster volume set `<vol_name>` network.compression.compression-level 8`
 ` # gluster volume set `<vol_name>` network.compression.min-size 50`
 
-6. Benefits to GlusterFS
-========================
+## 6. Benefits to GlusterFS
 
 Fewer bytes transferred over the network.
 
-7. Issues
-=========
+## 7. Issues
 
 -   Issues with striped volumes. Compression xlator cannot work with striped volumes
 
@@ -69,17 +63,14 @@ Fewer bytes transferred over the network.
 
 -   Issues with AFR: AFR v1 currently does not propagate xdata. <https://bugzilla.redhat.com/show_bug.cgi?id=951800> This issue has been resolved in AFR v2.
 
-8. Dependencies
-===============
+## 8. Dependencies
 
 Zlib library
 
-9. Documentation
-================
+## 9. Documentation
 
 <http://review.gluster.org/#/c/7479/3/doc/network_compression.md>
 
-10. Status
-==========
+## 10. Status
 
 Code merged upstream.

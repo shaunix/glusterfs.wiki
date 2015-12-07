@@ -1,5 +1,4 @@
-Server-side barrier feature
-===========================
+# Server-side barrier feature
 
 -   Author(s): Varun Shastry, Krishnan Parthasarathi
 -   Date: Jan 28 2014
@@ -8,8 +7,7 @@ Server-side barrier feature
 -   Document Version: 1
 -   Obsoletes: NA
 
-Abstract
---------
+## Abstract
 
 Snapshot feature needs a mechanism in GlusterFS, where acknowledgements to file operations (FOPs) are held back until the snapshot of all the bricks of the volume are taken.
 
@@ -33,27 +31,23 @@ For the following sequence of events, assuming unlink FOP was not barriered. Ass
 
 The result of the sequence of events will store /a as a file in snapshot b1 while /a is stored as directory in snapshot b2. This leads to split brain problem of the AFR and in other way inconsistency of the volume.
 
-Copyright
----------
+## Copyright
 
 Copyright (c) 2014 Red Hat, Inc. <http://www.redhat.com>
 
 This feature is licensed under your choice of the GNU Lesser General Public License, version 3 or any later version (LGPLv3 or later), or the GNU General Public License, version 2 (GPLv2), in all cases as published by the Free Software Foundation.
 
-Introduction
-------------
+## Introduction
 
 The volume snapshot feature snapshots a volume by snapshotting individual bricks, that are available, using the lvm-snapshot technology. As part of using lvm-snapshot, the design requires bricks to be free from few set of modifications (fops in Barrier Class) to avoid the inconsistency. This is where the server-side barriering of FOPs comes into picture.
 
-Terminology
------------
+## Terminology
 
 -   barrier(ing) - To make barrier fops temporarily inactive or disabled.
 -   available - A brick is said to be available when the corresponding glusterfsd process is running and serving file operations.
 -   FOP - File Operation
 
-High Level Design
------------------
+## High Level Design
 
 ### Architecture/Design Overview
 
@@ -107,8 +101,7 @@ Barrier option enable/disable is persisted into the volfile. This is to make the
 
 Barrier feature also has timeout option based on which dequeuing would get triggered if the consumer fails to send the disable request.
 
-Low-level details of Barrier translator working
------------------------------------------------
+## Low-level details of Barrier translator working
 
 The translator operates in one of two states, namely QUEUEING and PASS\_THROUGH.
 
@@ -120,16 +113,14 @@ It has a translator global queue (doubly linked lists, see libglusterfs/src/list
 
 When the FOP has succeeded, but barrier translator failed to queue in the call back, the barrier translator would disable barriering and release any queued FOPs, barrier would inform the consumer about this failure on succesive disable request.
 
-Interfaces
-----------
+## Interfaces
 
 ### Application Programming Interface
 
 -   An RPC procedure is added at the brick side, which allows any client \[sic\] to set the feature.barrier option of the barrier translator with a given value.
 -   Glusterd would be using this to set server-side-barriering on, on a brick.
 
-Performance Considerations
---------------------------
+## Performance Considerations
 
 -   The barriering of FOPs may be perceived as a performance degrade by the applications. Since this is a hard requirement for snapshot, the onus is on the snapshot feature to reduce the window for which barriering is enabled.
 
@@ -137,13 +128,11 @@ Performance Considerations
 
 -   In glusterd, each brick operation is executed in a serial manner. So, the latency of enabling barriering is a function of the no. of bricks present on the node of the set of volumes being snapshotted. This is not a scalability limitation of the mechanism of enabling barriering but a limitation in the brick operations mechanism in glusterd.
 
-Migration Considerations
-------------------------
+## Migration Considerations
 
 The barrier translator is introduced with op-version 4. It is a server-side translator and does not impact older clients even when this feature is enabled.
 
-Installation and deployment
----------------------------
+## Installation and deployment
 
 -   Barrier xlator is not packaged with glusterfs-server rpm. With this changes, this has to be added to the rpm.
 

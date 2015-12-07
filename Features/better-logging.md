@@ -1,10 +1,10 @@
-Feature
--------
+# Better Logging
+
+## Feature
 
 Gluster logging enhancements to support message IDs per message
 
-Summary
--------
+## Summary
 
 Enhance gluster logging to provide the following features, SubFeature --&gt; SF
 
@@ -22,8 +22,7 @@ Enhance gluster logging to provide the following features, SubFeature --&gt; SF
 
 - SF7: Generate a catalogue of these message, with message ID, message, reason for occurrence, recovery/troubleshooting steps.
 
-Owners
-------
+## Owners
 
 Balamurugan Arumugam <barumuga@redhat.com>
 
@@ -33,8 +32,7 @@ Krutika Dhananjay <kdhananj@redhat.com>
 
 Shyamsundar Ranganathan <srangana@redhat.com>
 
-Current status
---------------
+## Current status
 
 ### Existing infrastructure:
 
@@ -87,8 +85,7 @@ It would be desirable to enhance this to provide a more robust framework for fut
 
 Due to the nature of enhancements proposed, it is required that we better the current infrastructure for the stated needs and do some future proofing in terms of newer messages that would be added.
 
-Detailed Description
---------------------
+## Detailed Description
 
 NOTE: Covering details for SF1, SF2, and partially SF3, SF5, SF6. SF4/7 will be covered in later revisions/phases.
 
@@ -207,13 +204,11 @@ The key things to remember and act on here would be to, minimize the string dupl
 
 The idea is to use Doxygen comments in the <component>-message.h per component, to list information in various sections per message of consequence and later use Doxygen to publish this catalogue on a per release basis.
 
-Benefit to GlusterFS
---------------------
+## Benefit to GlusterFS
 
 The mentioned limitations and auto log analysis benefits would accrue for GlusterFS
 
-Scope
------
+## Scope
 
 ### Nature of proposed change
 
@@ -243,32 +238,26 @@ None
 
 None
 
-How To Test
------------
+## How To Test
 
 A separate test utility that tests various logs and formats would be provided to ensure that functionality can be tested independent of GlusterFS
 
-User Experience
----------------
+## User Experience
 
 Users would notice changed logging formats as mentioned above, the additional field of importance would be the MSGID:
 
-Dependencies
-------------
+## Dependencies
 
 None
 
-Documentation
--------------
+## Documentation
 
 Intending to add a logging.md (or modify the same) to elaborate on how a new component should now use the new framework and generate messages with IDs in the same.
 
-Status
-------
+## Status
 
 In development (see, <http://review.gluster.org/#/c/6547/> )
 
-Comments and Discussion
------------------------
+## Comments and Discussion
 
 <Follow here>

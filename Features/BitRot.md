@@ -1,15 +1,14 @@
-Feature
-=======
+# BitRot Detection
+
+## Feature
 
 BitRot Detection
 
-1 Summary
-=========
+## 1 Summary
 
 BitRot detection is a technique used to identify an “insidious” type of disk error where data is silently corrupted with no indication from the disk to the storage software layer that an error has occurred. BitRot detection is exceptionally useful when using JBOD (which had no way of knowing that the data is corrupted on disk) rather than RAID (esp. RAID6 which has a performance penalty for certain kind of workloads).
 
-2 Use cases
-===========
+## 2 Use cases
 
 -   Archival/Compliance
 -   Openstack cinder
@@ -17,8 +16,7 @@ BitRot detection is a technique used to identify an “insidious” type of disk
 
 Refer [here](http://supercolony.gluster.org/pipermail/gluster-devel/2014-December/043248.html) for an elaborate discussion on use cases.
 
-3 Owners
-========
+## 3 Owners
 
 Venky Shankar <vshankar@redhat.com, yknev.shankar@gmail.com>
 
@@ -26,8 +24,7 @@ Raghavendra Bhat <rabhat@redhat.com>
 
 Vijay Bellur <vbellur@redhat.com>
 
-4 Current Status
-================
+## 4 Current Status
 
 Initial approach is [here](http://goo.gl/TSjLJn). The document goes into some details on why one could end up with "rotten" data and approaches taken by block level filesystems to detect and recover from bitrot. Some of the design goals are carry forwarded and made to fit with GlusterFS.
 
@@ -43,8 +40,7 @@ In Progress
 -   BitRot server stub
 -   BitRot Daemon
 
-5 Detailed Description
-======================
+## 5 Detailed Description
 
 **NOTE: Points marked with \[NIS\] are "Not in Scope" for 3.7 release.**
 
@@ -97,81 +93,65 @@ Repair/Recover stratergies **\[NIS\]**
 
 It would also be beneficial to use inbuilt bitrot capabilities of backend filesystems such as btrfs. For such cases, it's better to "handover" bulk of the work of the backend filesystem and have minimalistic implementation on the daemon side. This area needs to be explored more (i.e., ongoing and not for 3.7).
 
-6 Benefit to GlusterFS
-======================
+## 6 Benefit to GlusterFS
 
 By the ability of detect silent corruptions (and even backend tinkering of a file), reading bad data could be avoided and possibly using it as a truthful source to heal other copies and may be even remotely replicate to a backup node damaging a good copy. Scrubbing allows pro-active detection of corrupt files and repairing them before access.
 
-7 Design and CLI specification
-==============================
+## 7 Design and CLI specification
 
 -   [Design document](http://goo.gl/Mjy4mD)
 -   [CLI specification](http://goo.gl/2o12Fn)
 
-8 Scope
-=======
+## 8 Scope
 
-8.1. Nature of proposed change
-------------------------------
+### 8.1. Nature of proposed change
 
 The most basic changes being introduction of a server side daemon (per brick) to maintain file data checksums. Changes to changelog and consumer library would be needed to support requirements for bitrot daemon.
 
-8.2. Implications on manageability
-----------------------------------
+### 8.2. Implications on manageability
 
 Introduction of new CLI commands to enable bitrot detection, trigger scrub, query file status, etc.
 
-8.3. Implications on presentation layer
----------------------------------------
+### 8.3. Implications on presentation layer
 
 N/A
 
-8.4. Implications on persistence layer
---------------------------------------
+### 8.4. Implications on persistence layer
 
 Introduction of new extended attributes.
 
-8.5. Implications on 'GlusterFS' backend
-----------------------------------------
+### 8.5. Implications on 'GlusterFS' backend
 
 As in 8.4
 
-8.6. Modification to GlusterFS metadata
----------------------------------------
+### 8.6. Modification to GlusterFS metadata
 
 BitRot related extended attributes
 
-8.7. Implications on 'glusterd'
--------------------------------
+### 8.7. Implications on 'glusterd'
 
 Supporting changes to CLI.
 
-9 How To Test
-=============
+## 9 How To Test
 
-10 User Experience
-==================
+## 10 User Experience
 
 Refer to Section \#7
 
-11 Dependencies
-===============
+## 11 Dependencies
 
 Enhancement to changelog translator (and libgfchangelog) is the most prevalent change. Other dependencies include glusterd.
 
-12 Documentation
-================
+## 12 Documentation
 
 TBD
 
-13 Status
-=========
+## 13 Status
 
 -   Initial set of patches merged
 -   Bug fixing/enhancement in progress
 
-14 Comments and Discussion
-==========================
+## 14 Comments and Discussion
 
 More than welcome :-)
 

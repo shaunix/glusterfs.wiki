@@ -1,29 +1,26 @@
-Feature
--------
+# Scheduling Of Snapshot
+
+## Feature
 
 Scheduling Of Snapshot
 
-Summary
--------
+## Summary
 
 GlusterFS volume snapshot provides point-in-time copy of a GlusterFS volume. Currently, GlusterFS volume snapshots can be easily scheduled by setting up cron jobs on one of the nodes in the GlusterFS trusted storage pool. This has a single point failure (SPOF), as scheduled jobs can be missed if the node running the cron jobs dies.
 
 We can avoid the SPOF by distributing the cron jobs to all nodes of the trusted storage pool.
 
-Owner(s)
---------
+## Owner(s)
 
 Avra Sengupta <asengupt@redhat.com>
 
-Copyright
----------
+## Copyright
 
 Copyright (c) 2015 Red Hat, Inc. <http://www.redhat.com>
 
 This feature is licensed under your choice of the GNU Lesser General Public License, version 3 or any later version (LGPLv3 or later), or the GNU General Public License, version 2 (GPLv2), in all cases as published by the Free Software Foundation.
 
-Detailed Description
---------------------
+## Detailed Description
 
 The solution to the above problems involves the usage of:
 
@@ -41,8 +38,7 @@ The solution to the above problems involves the usage of:
 
 -   cronie - It is the default cron daemon shipped with RHEL. It invokes the agent at the appropriate intervals as mentioned by the user to perform the snapshot operation on the volume as mentioned by the user in the schedule.
 
-Initial Setup
--------------
+## Initial Setup
 
 The administrator needs to create a shared storage that can be available to nodes across the cluster. A GlusterFS volume by the name of "gluster\_shared\_storage" should be created for this purpose. It is preferable that the \*shared volume\* be a replicate volume to avoid SPOF.
 
@@ -52,8 +48,7 @@ snap\_scheduler.py init
 
 NOTE: This command needs to be run on all the nodes participating in the scheduling
 
-Helper Script
--------------
+## Helper Script
 
 The helper script(snap\_scheduler.py) will initialise the scheduler on the local node, enable/disable scheduling, add/edit/list/delete snapshot schedules.
 
@@ -114,8 +109,7 @@ This command lists the existing snapshot schedules in the following manner: Pseu
 `--------------------------------------------------------------------`
 `Job0             * * * * *        Snapshot Create  test_vol    `
 
-The agent
----------
+## The agent
 
 The snapshots scheduled with the help of the helper script, are read by crond which then invokes the agent(gcron.py) at the scheduled intervals to perform the snapshot operations on the specified volumes. It then performs the scheduled snapshots using the following algorithm to coordinate.
 
@@ -141,8 +135,7 @@ To prevent redoing a done task, the script will make use of the mtime attribute 
 
 If a snapshot command fails, the script will log the failure (in syslog) and continue with its operation. It will not attempt to retry the failed snapshot in the current schedule, but will attempt it again in the next schedules. It is left to the administrator to monitor the logs and decide what to do after a failure.
 
-Assumptions and Limitations
----------------------------
+## Assumptions and Limitations
 
 It is assumed that all nodes in the have their times synced using NTP or any other mechanism. This is a hard requirement for this feature to work.
 

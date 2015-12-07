@@ -1,40 +1,34 @@
-Feature
--------
+# Snapshort support for subdirectories
+
+## Feature
 
 This feature provides a way for providing GlusterFS snapshot at subdir granularity (applicable for all protocols)
 
-Summary
--------
+## Summary
 
 This features provides a way to support GlusterFS snapshot at subdir granularity where a subdir could be exported as a share, hence the need for supporting snaps at subdir granularity.
 
-Owners
-------
+## Owners
 
 Deepak C Shetty
 
-Current status
---------------
+## Current status
 
 Feature proposed
 
-Usecase
--------
+## Usecase
 
 In openstack Manila, we support single and multi-tenant GlusterFS drivers where we map 1 Manila share = 1 Glusterfs subdir and Manila supports APIs for taking share snaps, create a new share using snap etc
 
-Detailed Description
---------------------
+## Detailed Description
 
 In openstack, GlusterFS volume fits as a container and files/dir in GlusterFS are mapped to openstack cinder volumes / manila shares respectively. Today we support 1 Manila share = 1 GlusterFS subdir, but with this approach we cannot support Manila snapshot API as we don't yet support snapshot at subdir level in GlusterFS, hence the need for this feature.
 
-Benefit to GlusterFS
---------------------
+## Benefit to GlusterFS
 
 Better utilisation of GlusterFS and better fitment into openstack usecase.
 
-Scope
------
+## Scope
 
 Applicable for all protocols (glusterfs, nfs, cifs)
 
@@ -58,30 +52,24 @@ User can take snaps at subdir level
 
 ### Implications on 'glusterd'
 
-How To Test
------------
+## How To Test
 
 Create subdirs in GlusterFS volume and take snapshot of them.
 
-User Experience
----------------
+## User Experience
 
 More granular control for snapshots.
 
-Dependencies
-------------
+## Dependencies
 
 None
 
-Documentation
--------------
+## Documentation
 
 ---
 
-Status
-------
+## Status
 
-Comments and Discussion
------------------------
+## Comments and Discussion
 
 ---

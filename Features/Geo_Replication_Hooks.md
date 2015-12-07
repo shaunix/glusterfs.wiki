@@ -1,27 +1,24 @@
-Feature
--------
+# Geo Replication Hooks
+
+## Feature
 
 Geo Replication Hooks
 
-Summary
--------
+## Summary
 
 We already have volume lifecycle hooks where the user can inject it's own scripts, both before and after, the different volume actions (add, remove, start, stop, etc)
 
 I would like to propose the same mechanism for georeplication. Here, I would like to have a hook-script called (when present), when a file is selected for actual replication (new or changed or deleted). The script should be called with the full file path and the operation (new, changed, deleted) as the parameters.
 
-Owners
-------
+## Owners
 
 Fred van Zwieten
 
-Current status
---------------
+## Current status
 
 Proposal
 
-Detailed Description
---------------------
+## Detailed Description
 
 There should be 4 hooks per volume (if possible):
 
@@ -40,15 +37,13 @@ This mechanism also works with the new geo replication engine working in paralle
 
 As geo replication is written in Python with rsync as it's engine, I suspect that the basic implementation could be rather easy. If, because of the nature of geo-replication implementation, it is not possible to have hooks on the target nodes, hooks on the source nodes could suffice They then do actions on the target nodes from the source nodes remotely through, for example, ssh. It's up to the end-user.
 
-Benefit to GlusterFS
---------------------
+## Benefit to GlusterFS
 
 With this mechanism in place, end-users can build their own logic around geo replication. For example, it could be used to save the previous version of a file to another location before the replication is done. In that case we would implement this on the target nodes as a pre-script. We could then in this hook script, for example, append a date-time to the file extension or something like that. It is also possible to have some notification mechanism implemented: If file X or a file in dir Y is being replicated as changed or created or deleted: notify Z.
 
 The benefit is that it is a simple method to enable geo replication customization by the end-user thereby minimizing the need to build tailor-made features in the glusterfs product itself.
 
-Scope
------
+## Scope
 
 ### Nature of proposed change
 
@@ -78,13 +73,11 @@ None (AFAICS)
 
 None (AFAICS)
 
-How To Test
------------
+## How To Test
 
 Create some dummy hook scripts that only log their call time-based into a logfile. Analyse the logfile.
 
-User Experience
----------------
+## User Experience
 
 Proposed location for geo-replication hooks:
 
@@ -97,22 +90,18 @@ scripts have this format:
 
 The xx is the sequence number. All scripts for volume <volumename> get executed in the sequence of the sequence numbers. If no scripts for volume <volumename> exists, no scripts get executed. If these scripts need to get created/deleted automaticly when a volume is created or removed, this could be facilitated by the volume lifecycle hook scripts.
 
-Dependencies
-------------
+## Dependencies
 
 None (AFAICS)
 
-Documentation
--------------
+## Documentation
 
 This should be documented in de Admin Guide
 
-Status
-------
+## Status
 
 Proposal
 
-Comments and Discussion
------------------------
+## Comments and Discussion
 
 <Follow here>

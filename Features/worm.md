@@ -1,26 +1,23 @@
-Feature
--------
+# Write Once Read Many (WORM) volume
+
+## Feature
 
 Write Once Read Many (WORM) volume
 
-Summary
--------
+## Summary
 
 This feature will enable user to create a WORM (write once, read many) volume using gluster CLI.
 
-Owners
-------
+## Owners
 
 -   Amar Tumballi <amarts@redhat.com>
 -   Shishir Gowda <sgowda@redhat.com>
 
-Current status
---------------
+## Current status
 
 We currently have gluster cli support for converting a given volume to WORM volume
 
-Detailed Description
---------------------
+## Detailed Description
 
 WORM (write once, read many) is a desired feature for users who want to store data such as 'log files', and such like, where the data is not allowed to get modified.
 
@@ -39,13 +36,11 @@ Internally, the volume set command with 'feature.worm' key will add 'features/wo
 
 This change would be reflected on a subsequent restart of the volume
 
-Benefit to GlusterFS
---------------------
+## Benefit to GlusterFS
 
 More real life use cases solved by GlusterFS.
 
-Scope
------
+## Scope
 
 ### Nature of proposed change
 
@@ -76,13 +71,11 @@ NONE
 
 volume information will have one more key 'worm=1' (or 'worm=0') to indicate if the files are enabled or disabled
 
-How To Test
------------
+## How To Test
 
 Use the volume set command on a volume and see if the volume is actually turned into WORM type.
 
-User Experience
----------------
+## User Experience
 
 User gets a new option to enable/disable the WORM feature.
 
@@ -92,22 +85,18 @@ With a volume converted to WORM, the changes are as follows:
 -   Only files opened with O\_APPEND flag will be supported
 -   Truncation, Deletion wont be supported
 
-Dependencies
-------------
+## Dependencies
 
 Dependencies, if any
 
-Documentation
--------------
+## Documentation
 
 Documentation for the feature
 
-Status
-------
+## Status
 
 Completed
 
-Comments and Discussion
------------------------
+## Comments and Discussion
 
 Follow here

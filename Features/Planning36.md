@@ -1,5 +1,6 @@
-GlusterFS 3.6 Release Planning
-------------------------------
+# Planning 3.6
+
+## GlusterFS 3.6 Release Planning
 
 Tentative Dates:
 
@@ -15,8 +16,7 @@ Tentative Dates:
 
 31st Oct, 2014 - 3.6.0 GA
 
-Feature proposal for GlusterFS 3.6
-----------------------------------
+## Feature proposal for GlusterFS 3.6
 
 ### Features in 3.6.0
 
@@ -110,8 +110,7 @@ Feature proposal for GlusterFS 3.6
 -   [Features/Archipelago\_Integration](Features/Archipelago_Integration "wikilink")
      Improvements for integration with Archipelago
 
-Proposing New Features
-----------------------
+## Proposing New Features
 
 New features should follow the template proposed here:
 
@@ -119,8 +118,7 @@ New features should follow the template proposed here:
 
 Use the template to create a new feature page, and then link to it from the "Feature Proposals" section above - or from [Features](Features "wikilink")
 
-Release Criterion
------------------
+## Release Criterion
 
 -   All new features to be documented in admin guide
 

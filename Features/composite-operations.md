@@ -1,7 +1,8 @@
+# Composite Operations
+
 ([Back to 3.7 planning page](Planning37 "wikilink"))
 
-Feature
--------
+## Feature
 
 Composite operations is a term describing elimination of round trips through a variety of techniques. Some of these techniques are borrowed from NFS and SMB protocols in spirit at least.
 
@@ -16,8 +17,7 @@ There are two dimensions to this:
 -   client responsible for maintaining filesystem state instead of server
 -   SMB: case-insensitivity of Windows = no direct lookup by filename on brick
 
-Summary
--------
+## Summary
 
 example of previous success: eager-lock. When Gluster was first acquired by Red Hat and testing with 10-GbE interfaces began, we quickly noticed that sequential write performance was not what we expected. The Gluster protocol required a 5-step sequence for every write from client to server(s), in order to maintain consistency between replicas, which is loosely paraphrased here:
 
@@ -29,18 +29,15 @@ example of previous success: eager-lock. When Gluster was first acquired by Red 
 
 The **cluster.eager-lock** feature was added to Gluster (3.4?) to allow the client to hang onto the lock, and we combined post-op for previous write with pre-op for current write and actual write request so that instead of 5 RPCs per write we got down to ONE RPC per write, and write performance improved significantly (how much TBS)
 
-Owners
-------
+## Owners
 
 TBS
 
-Current status
---------------
+## Current status
 
 Some of the problems with round trips stem from lack of scalability in DHT protocol, and attributes of AFR protocol.
 
-Related Feature Requests and Bugs
----------------------------------
+## Related Feature Requests and Bugs
 
 -   [Features/Feature\_Smallfile\_Perf](Features/Feature_Smallfile_Perf "wikilink") - small-file performance enhancement menu
 -   [Features/dht-scalability](Features/dht-scalability "wikilink") - new, scalable DHT
@@ -48,8 +45,7 @@ Related Feature Requests and Bugs
 
 <search RHS buglist for small-file-related performance bugs and directory browsing performance bugs, I haven't done that yet, there are a LOT of them>
 
-Detailed Description
---------------------
+## Detailed Description
 
 Here are the proposals:
 
@@ -146,8 +142,7 @@ Since existing SMB users may want to take advantage of this change, we need a pr
     -   If rebalance uncovers case-insensitive filename collisions (very unlikely), the 2nd file is renamed to its original case-mix with string 'case-collision-gfid' + hex gfid appended, and a counter is incremented. A simple "find" command at each brick in parallel executed with pdsh can locate all instances of such files - the user then has to decide what they want to do with them.
 -   reset lookup-unhashed to default (auto)
 
-Benefit to GlusterFS
---------------------
+## Benefit to GlusterFS
 
 -   READDIRPLUS optimizations could completely solve the performance problems with file browsing in large directories, at least to the point where Gluster performs similarly to NFS and SMB in general and can't be blamed. (DHT v2 could also improve performance by not requiring round trips to every brick to retrieve a directory).
 
@@ -161,8 +156,7 @@ Benefit to GlusterFS
 
 The performance benefit increases as the Gluster client round-trip time to the servers increases. For example, these enhancements could make possible use of Gluster protocol over a WAN.
 
-Scope
------
+## Scope
 
 Still unsure. This impacts libgfapi - if we want applications to take advantage of these enhancements, we need to expose these APIs to applications somehow, and POSIX does not allow them AFAIK.
 
@@ -213,20 +207,17 @@ None. We are repackaging how data gets passed in protocol, not what it means.
 
 None.
 
-How To Test
------------
+## How To Test
 
 We have programs that can generate metadata-intensive workloads, such as smallfile benchmark or fio. For smallfile creates, we can use a modified version of the [parallel libgfapi benchmark](https://github.com/bengland2/parallel-libgfapi) (don't worry, I know the developer ;-) to verify that the response time for the new create-and-write API is better than before, or to verify that lockless-create improves response time.
 
 In the case of readdirplus extensions, we can test with simple libgfapi program coupled with a protocol trace or gluster volume profile output to see if it's working and has desired decrease in response time.
 
-User Experience
----------------
+## User Experience
 
 The impact of this operation should be functionally transparent to the end-user, but it should significantly improve Gluster performance to the point where throughput and response time are reasonably close (not equal) to NFS, SMB, etc on local filesystems. This is particularly true for small-file operations and directory browsing/listing.
 
-Dependencies
-------------
+## Dependencies
 
 This change will have significant impact on translators, it is not easy. Because this is a non-trivial change, an incremental approach should be specified and followed, with each stage committed and regression tested separately. For example, we could break CREATE-and-WRITE proposal into 4 pieces:
 
@@ -235,18 +226,15 @@ This change will have significant impact on translators, it is not easy. Because
 -   add write data
 -   add close and fsync options
 
-Documentation
--------------
+## Documentation
 
 How do we document RPC protocol changes? For now, I'll try to use IDL .x file or whatever specifies the RPC itself.
 
-Status
-------
+## Status
 
 Not designed yet.
 
-Comments and Discussion
------------------------
+## Comments and Discussion
 
 ### Jeff Darcy 16:20, 3 December 2014
 

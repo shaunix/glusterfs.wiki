@@ -1,12 +1,12 @@
+# server-side md-cache
+
 ([Back to 3.7 planning page](Planning37 "wikilink"))
 
-Feature
--------
+## Feature
 
 server-side md-cache
 
-Summary
--------
+## Summary
 
 Two years ago, Peter Portante noticed the extremely high number of system calls on the XFS brick required per Swift object. Since then, he and Ben England have observed several similar cases.
 
@@ -23,24 +23,20 @@ All of the problems except for the last one could be solved through use of a met
 
 Note that as xattrs are added to the system, this becomes more and more costly, and as Gluster adds new features, these typically require that state be kept associated with a file, usually in one or more xattrs.
 
-Owners
-------
+## Owners
 
 TBS
 
-Current status
---------------
+## Current status
 
 There is already a **md-cache** translator, so you would think that problems like this would not occur, but clearly they do -- this translator is typically on the client side of the protocol and is typically above such translators as AFR and DHT. The problems may be worse in cases where the md-cache translator is not present (example: SMB with gluster-vfs plugin that requires stat-prefetch volume parameter to be set to *off*.
 
-Related Feature Requests and Bugs
----------------------------------
+## Related Feature Requests and Bugs
 
 -   [Features/Feature\_Smallfile\_Perf](Features/Feature_Smallfile_Perf "wikilink")
 -   bugzillas TBS
 
-Detailed Description
---------------------
+## Detailed Description
 
 This proposal has changed as a result of discussions in \#gluster-meeting - instead of modifying the POSIX translator, we propose to use the md-cache translator in the server above the POSIX translator, and add negative caching capabilities to the md-cache translator.
 
@@ -48,13 +44,11 @@ By "negative caching" we mean that md-cache can tell you if the xattr does not e
 
 We must ensure that memory leaks do not occur, and that race conditions do not occur while multiple threads are accessing the cache, but this seems like a manageable problem and is certainly not a new problem for Gluster translator code.
 
-Benefit to GlusterFS
---------------------
+## Benefit to GlusterFS
 
 Most of the system calls and about 50% of the elapsed time could have been removed from the above small-file read profile through use of this cache. This benefit will be more visible as we transition to using SSD storage, where disk seek times will not mask overheads such as this.
 
-Scope
------
+## Scope
 
 This can be done local to the glusterfsd process by inserting md-cache translator just above the POSIX translator, where the vast majority of the stat, getxattr and setxattr calls are generated from.
 
@@ -88,33 +82,27 @@ None
 
 None
 
-How To Test
------------
+## How To Test
 
 We can use strace of a single-thread smallfile workload to verify that the cache is filtering out excess system calls. We could include counters into the cache to measure the cache hit rate.
 
-User Experience
----------------
+## User Experience
 
 single-thread small-file creates should be faster, particularly on SSD storage. Performance testing is needed to further quantify this.
 
-Dependencies
-------------
+## Dependencies
 
 None
 
-Documentation
--------------
+## Documentation
 
 None, except for tunables relating to cache size and expiration time.
 
-Status
-------
+## Status
 
 Not started.
 
-Comments and Discussion
------------------------
+## Comments and Discussion
 
 Jeff Darcy: I've been saying for ages that we should store xattrs in a local DB and avoid local xattrs altogether. Besides performance, this would also eliminate the need for special configuration of the underlying local FS (to accommodate our highly unusual use of this feature) and generally be good for platform independence. Not quite so sure about other stat(2) information, but perhaps I could be persuaded. In any case, this has led me to look into the relevant code on a few occasions. Unfortunately, there are \*many\* places that directly call sys\_\*xattr instead of winding fops - glusterd (for replace-brick), changelog, quota, snapshots, and others. I think this feature is still very worthwhile, but all of the "cheating" we've tolerated over the years is going to make it more difficult.
 

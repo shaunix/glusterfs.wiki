@@ -1,25 +1,22 @@
-Feature
--------
+# Metadata on SSD
+
+## Feature
 
 Put user data on a different storage medium than meta-data.
 
-Summary
--------
+## Summary
 
 SSDs may be too costly to replace spinning disks with. Buying a single small SSD that captures frequently touched meta data has been shown to deliver significant performance in some cases. For small file IO, the number of disks seeks can be reduced as the ratio of meta-data to data is high.
 
-Owners
-------
+## Owners
 
 Dan Lambright <dlambrig@redhat.com>
 
-Current status
---------------
+## Current status
 
 A prototype is on the forge.
 
-Detailed description
---------------------
+## Detailed description
 
 The feature allows a second path to be given when a volume is created. The second path will be where meta data is stored. Meta-data includes directory structures, extended attributes, and change logs.
 
@@ -29,11 +26,9 @@ If either the SSD or spinning disk fails, the entire volume is considered unusab
 
 Future versions of this will abstract the interface to the user data such that it may be stored on something other than a file system, i.e. a data base or object based storage.
 
-Benefits to glusterfs
----------------------
+## Benefits to glusterfs
 
-Scope
------
+## Scope
 
 ### Nature of proposed change
 
@@ -55,20 +50,14 @@ gluster volume create v3 "10.16.154.249:/brick/v3%/home/datahome"
 
 ### Implications on 'glusterd'
 
-How to test
------------
+## How to test
 
-User experience
----------------
+## User experience
 
-Dependencies
-------------
+## Dependencies
 
-Documentation
--------------
+## Documentation
 
-Status
-------
+## Status
 
-Comments and discussion
------------------------
+## Comments and discussion

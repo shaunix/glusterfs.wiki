@@ -1,5 +1,6 @@
-GlusterFS 3.7 Release Planning
-------------------------------
+# Planning 3.7
+
+## GlusterFS 3.7 Release Planning
 
 Tentative Dates:
 
@@ -9,8 +10,7 @@ Tentative Dates:
 
 14th May, 2015 - 3.7.0 GA
 
-Features in GlusterFS 3.7
--------------------------
+## Features in GlusterFS 3.7
 
 \*;[Features/Feature\_Smallfile\_Perf](Features/Feature_Smallfile_Perf "wikilink"): Small-file performance enhancement - multi-threaded epoll implemented.
 
@@ -44,15 +44,13 @@ Features in GlusterFS 3.7
 
 \*;[Features/Clone of Snapshot](Features/Clone_of_Snapshot "wikilink")
 
-Other big changes
------------------
+## Other big changes
 
 \*; [GlusterD Daemon code refactoring](GlusterD_Daemon_code_refactoring "wikilink"): GlusterD manages a lot of other daemons (bricks, NFS server, SHD, rebalance etc.), and there are several more on the way. This refactoring will introduce a common framework to manage all these daemons, which will make maintainance easier.
 
 \*; [RCU in GlusterD](RCU_in_GlusterD "wikilink"): GlusterD has issues with thread synchronization and data access. This has been discussed on <http://www.gluster.org/pipermail/gluster-devel/2014-December/043382.html> . We will be using the RCU method to solve these issues and will be using [Userspace-RCU](http://urcu.so) to help with the implementation.
 
-Features beyond GlusterFS 3.7
------------------------------
+## Features beyond GlusterFS 3.7
 
 \*;[Features/Easy addition of custom translators](Features/Easy_addition_of_custom_translators "wikilink")
 
@@ -62,8 +60,7 @@ Features beyond GlusterFS 3.7
 
 \*;[Features/Archipelago\_Integration](Features/Archipelago_Integration "wikilink"): Improvements for integration with Archipelago
 
-Release Criterion
------------------
+## Release Criterion
 
 -   All new features to be documented in admin guide
 

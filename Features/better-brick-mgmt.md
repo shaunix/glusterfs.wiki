@@ -1,32 +1,28 @@
-Goal
-----
+# Better Brick Management
+
+## Goal
 
 Easier (more autonomous) assignment of storage to specific roles
 
-Summary
--------
+## Summary
 
 Managing bricks and arrangements of bricks (e.g. into replica sets) manually doesn't scale. Instead, we need more intuitive ways to group bricks together into pools, allocate space from those pools (creating new pools), and let users define volumes in terms of pools rather than individual bricks. We get to worry about how to arrange those bricks into an intelligent volume configuration, e.g. replicating between bricks that are the same size/speed/type but not on the same server.
 
 Because this smarter and/or finer-grain resource allocation (plus general technology evolution) is likely to result in many more bricks per server than we have now, we also need a brick-daemon infrastructure capable of handling that.
 
-Owners
-------
+## Owners
 
 Jeff Darcy &lt;jdarcy@redhat.com
 
-Current status
---------------
+## Current status
 
 Proposed, waiting until summit for approval.
 
-Related Feature Requests and Bugs
----------------------------------
+## Related Feature Requests and Bugs
 
 [Features/data-classification](Features/data-classification "wikilink") will drive the heaviest and/or most sophisticated use of this feature, and some of the underlying mechanisms were originally proposed there.
 
-Detailed Description
---------------------
+## Detailed Description
 
 To start with, we need to distinguish between the raw brick that the user allocates to GlusterFS and the pieces of that brick that result from our complicated storage allocation. Some documents refer to these as u-brick and s-brick respectively, though perhaps it's better to keep calling the former bricks and come up with a new name for the latter - slice, tile, pebble, etc. For now, let's stick with the x-brick terminology. We can manipulate these objects in several ways.
 
@@ -62,8 +58,7 @@ These operations - especially combining - can be applied iteratively, creating s
 
 These new glusterfsd processes are going to require more complex volfiles, and more complex translator-graph code to consume those. They also need to be more parallel internally, so this feature depends on eliminating single-threaded bottlenecks such as our socket transport.
 
-Benefit to GlusterFS
---------------------
+## Benefit to GlusterFS
 
 -   Reduced administrative overhead for large/complex volume configurations.
 
@@ -75,8 +70,7 @@ Benefit to GlusterFS
 
 -   Improved performance.
 
-Scope
------
+## Scope
 
 ### Nature of proposed change
 
@@ -118,30 +112,24 @@ None.
 
 See detailed description.
 
-How To Test
------------
+## How To Test
 
 New tests will be needed for grouping/allocation functions. In particular, negative tests for incorrect or impossible configurations will be needed. Once s-bricks have been aggregated back into volumes, most of the current volume-level tests will still apply. Related tests will also be developed as part of the data classification feature.
 
-User Experience
----------------
+## User Experience
 
 See "implications on manageability" etc.
 
-Dependencies
-------------
+## Dependencies
 
 This feature is so closely associated with data classification that the two can barely be considered separately.
 
-Documentation
--------------
+## Documentation
 
 Much of our "brick and volume management" documentation will require a thorough review, if not an actual rewrite.
 
-Status
-------
+## Status
 
 Design still in progress.
 
-Comments and Discussion
------------------------
+## Comments and Discussion

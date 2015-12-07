@@ -1,20 +1,18 @@
-Feature
--------
+# Gluster CLI support to manage nfs-ganesha exports
+
+## Feature
 
 Gluster CLI support to manage nfs-ganesha exports.
 
-Summary
--------
+## Summary
 
 NFS-ganesha support for GlusterFS volumes has been operational for quite some now. In the upcoming release, we intend to provide gluster CLI commands to manage nfs-ganesha exports analogous to the commands provided for Gluster-NFS. CLI commands to support ganesha specific options shall also be introduced.
 
-Owners
-------
+## Owners
 
 Meghana Madhusudhan
 
-Current status
---------------
+## Current status
 
 1.  Options nfs-ganesha.enable and nfs-ganesha.host defined in gluster-nfs code.
 2.  Writing into config files and starting nfs-ganesha is done as part of hook scripts.
@@ -24,25 +22,20 @@ Current status
 `gluster vol set testvol nfs-ganesha.host 10.70.43.78`
 `gluster vol set testvol nfs-ganesha.enable on`
 
-Drawbacks
----------
+## Drawbacks
 
 1.  Volume set options show success status irrespective of what the outcome is. Post phase of the hook scipts do not allow us to handle errors.
 2.  Multi-headed ganesha scenarios were difficult to avoid in this approach.
 
-Related Feature Requests and Bugs
----------------------------------
+## Related Feature Requests and Bugs
 
-Detailed Description
---------------------
+## Detailed Description
 
-Benefit to GlusterFS
---------------------
+## Benefit to GlusterFS
 
 These CLI options is aimed to make the switch between gluster-nfs and nfs-ganesha seamless. The approach is to find a way where the end user executes the kind of commands that he is already familiar with.
 
-Scope
------
+## Scope
 
 ### Nature of proposed change
 
@@ -72,27 +65,22 @@ None
 
 Some code will be added to glusterd to manage nfs-ganesha options.
 
-How To Test
------------
+## How To Test
 
 Execute CLI commands and check for expected behaviour.
 
-User Experience
----------------
+## User Experience
 
 User will be introduced to new CLI commands to manage nfs-ganesha exports. Most of the commands will be volume level options.
 
-Dependencies
-------------
+## Dependencies
 
 None
 
-Documentation
--------------
+## Documentation
 
 <Status of development - Design Ready, In development, Completed> In development
 
-Comments and Discussion
------------------------
+## Comments and Discussion
 
 The feature page is not complete as yet. This will be updated regularly.

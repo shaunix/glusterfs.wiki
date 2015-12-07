@@ -1,15 +1,14 @@
-Feature
--------
+# Improve GlusterFS rebalance performance
+
+## Feature
 
 Improve GlusterFS rebalance performance
 
-Summary
--------
+## Summary
 
 Improve the current rebalance mechanism in GlusterFS by utilizing the resources better, to speed up overall rebalance and also to speed up the brick removal and addition cases where data needs to be spread faster than the current rebalance mechanism does.
 
-Owners
-------
+## Owners
 
 Raghavendra Gowdappa <rgowdapp@redhat.com>
 
@@ -19,8 +18,7 @@ Susant Palai <spalai@redhat.com>
 
 Venkatesh Somyajulu <vsomyaju@redhat.com>
 
-Current status
---------------
+## Current status
 
 This section is split into 2 parts, explaining how the current rebalance works and what its limitations are.
 
@@ -79,8 +77,7 @@ This crawl could be expensive and as a node deals with files that are local to i
 
 6) In cases where AFR is below DHT, all the nodes in AFR participate in the rebalance, and end up rebalancing (or attempting to) the same set of files. This is racy, and could (maybe) be made better.
 
-Detailed Description
---------------------
+## Detailed Description
 
 The above limitations can be broken down into separate features to improve rebalance performance and to also provide options in rebalance when specific use cases like quicker brick removal is sought. The following sections detail out these improvements.
 
@@ -128,13 +125,11 @@ NOTE: This requirement is being noted down, just to ensure we do not make the IO
 
 - There are no performance xlators in the rebalance graph. We should try experiments loading them.
 
-Benefit to GlusterFS
---------------------
+## Benefit to GlusterFS
 
 Gluster is a grow as you need distributed file system. With this in picture, rebalance is key to grow the cluster in relatively sane amount of time. This enhancement attempts to speed things up in rebalance, in order to better this use case.
 
-Scope
------
+## Scope
 
 ### Nature of proposed change
 
@@ -166,32 +161,26 @@ The gluster command would need some extensions, for example the number of files 
 
 <persistent store, configuration changes, brick-op...>
 
-How To Test
------------
+## How To Test
 
 <Description on Testing the feature>
 
-User Experience
----------------
+## User Experience
 
 <Changes in CLI, effect on User experience...>
 
-Dependencies
-------------
+## Dependencies
 
 <Dependencies, if any>
 
-Documentation
--------------
+## Documentation
 
 <Documentation for the feature>
 
-Status
-------
+## Status
 
 Design/Prototype in progress
 
-Comments and Discussion
------------------------
+## Comments and Discussion
 
 <Follow here>

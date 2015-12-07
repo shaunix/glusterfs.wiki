@@ -1,24 +1,22 @@
+# Persistent AFR changelog xattributes
+
 ([Back to 3.6 planning page](Planning36 "wikilink"))
 
-Feature
--------
+## Feature
 
 Provide a unique and consistent name for AFR changelog extended attributes/ client translator names in the volume graph.
 
-Summary
--------
+## Summary
 
 Make AFR changelog extended attribute names independent of brick position in the graph, which ensures that there will be no potential misdirected self-heals during remove-brick operation.
 
-Owners
-------
+## Owners
 
 Ravishankar N <ravishankar@redhat.com>
 
 Pranith Kumar K <pkarampu@redhat.com>
 
-Current status
---------------
+## Current status
 
 Patches merged in master.
 
@@ -26,8 +24,7 @@ Patches merged in master.
 
 <http://review.gluster.org/#/c/7155/>
 
-Detailed Description
---------------------
+## Detailed Description
 
 BACKGROUND ON THE PROBLEM: =========================== AFR makes use of changelog extended attributes on a per file basis which records pending operations on that file and is used to determine the sources and sinks when healing needs to be done. As of today, AFR uses the client translator names (from the volume graph) as the names of the changelog attributes. For eg. for a replica 3 volume, each file on every brick has the following extended attributes:
 
@@ -72,13 +69,11 @@ ii) We need to implement a check to allow remove-brick only if cluster opversion
 
 iii) The brick-ID is written to brickinfo when the nodes are upgraded (during glusterd restore) and when a peer is probed (i.e. during volfile import).
 
-Benefit to GlusterFS
---------------------
+## Benefit to GlusterFS
 
 Even if there are pending self-heals, remove-brick operations can be carried out safely without fear of incorrect heals which may cause data loss.
 
-Scope
------
+## Scope
 
 ### Nature of proposed change
 
@@ -108,34 +103,28 @@ N/A
 
 As described earlier.
 
-How To Test
------------
+## How To Test
 
 remove-brick operation needs to be carried out on rep/dist-rep volumes having pending self-heals and it must be verified that no data is lost.
 
 snapshots of the volumes must also be able to access files without any issues.
 
-User Experience
----------------
+## User Experience
 
 N/A
 
-Dependencies
-------------
+## Dependencies
 
 None.
 
-Documentation
--------------
+## Documentation
 
 TBD
 
-Status
-------
+## Status
 
 See 'Current status' section.
 
-Comments and Discussion
------------------------
+## Comments and Discussion
 
 <Follow here>

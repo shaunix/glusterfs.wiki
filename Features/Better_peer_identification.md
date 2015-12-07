@@ -1,27 +1,24 @@
+# Better Peer Identification
+
 ([Back to 3.6 planning page](Planning36 "wikilink")?)
 
-Feature
--------
+## Feature
 
 **Better peer identification**
 
-Summary
--------
+## Summary
 
 This proposal is regarding better identification of peers.
 
-Owners
-------
+## Owners
 
 Kaushal Madappa <kmadappa@redhat.com>
 
-Current status
---------------
+## Current status
 
 Glusterd currently is inconsistent in the way it identifies peers. This causes problems when the same peer is referenced with different names in different gluster commands.
 
-Detailed Description
---------------------
+## Detailed Description
 
 Currently, the way we identify peers is not consistent all through the gluster code. We use uuids internally and hostnames externally.
 
@@ -36,13 +33,11 @@ The problems were discussed in the following mailing list threads and some solut
 
 The solution to the multi-network problem is dependent on the solution to the peer identification problem. So it'll be good to target fixing the peer identification problem asap, ie. in 3.6, and take up the networks problem later.
 
-Benefit to GlusterFS
---------------------
+## Benefit to GlusterFS
 
 Sanity. It will be great to have all internal identifiers for peers happening through a UUID, and being translated into a host/IP at the most superficial layer.
 
-Scope
------
+## Scope
 
 ### Nature of proposed change
 
@@ -86,40 +81,33 @@ None
 
 <persistent store, configuration changes, brick-op...>
 
-How To Test
------------
+## How To Test
 
 **TODO:** *Add test cases*
 
-User Experience
----------------
+## User Experience
 
 User experience will improve for commands which used peer identifiers (volume create/add-brick/remove-brick, peer probe, peer detach), as the the user will no longer face errors caused by mixed usage of identifiers.
 
-Dependencies
-------------
+## Dependencies
 
 None.
 
-Documentation
--------------
+## Documentation
 
 The new behaviour of the peer probe command will need to be documented. The new commands will need to be documented as well.
 
 **TODO:** *Add more documentations*
 
-Status
-------
+## Status
 
 The feature is under development on forge [3] and github [4]. This github merge request [5] can be used for performing preliminary reviews. Once we are satisfied with the changes, it will be posted for review on gerrit.
 
-Comments and Discussion
------------------------
+## Comments and Discussion
 
 There are open issues around node crash + re-install with same IP (but new UUID) which need to be addressed in this effort.
 
-Links
------
+## Links
 
 <references>
 </references>

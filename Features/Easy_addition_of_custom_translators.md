@@ -1,31 +1,28 @@
+# Easy addition of custom translators
+
 ([Back to 3.5 planning page](Planning35 "wikilink"))
 
-Feature
--------
+## Feature
 
 Easy addition of custom translators
 
-Summary
--------
+## Summary
 
 I'd like to propose we add a way for people to easily add custom translators they've written. (using C, or Glupy, or whatever)
 
-Owners
-------
+## Owners
 
 Justin Clift <jclift@redhat.com>
 
 Anand Avati <avati@redhat.com>
 
-Current status
---------------
+## Current status
 
 At present, when a custom translator has been developed it's difficult to get it included in generated .vol files properly.
 
 It **can** be done using the GlusterFS "filter" mechanism, but that's non optimal and open to catastrophic failure.
 
-Detailed Description
---------------------
+## Detailed Description
 
 Discussed on the gluster-devel mailing list here:
 
@@ -35,13 +32,11 @@ We could have a new install Gluster sub-dir, which takes a .so/.py translator fi
 
 This would suit deployment via packaging, and should be simple enough for developers to make use of easily as well.
 
-Benefit to GlusterFS
---------------------
+## Benefit to GlusterFS
 
 Having an easily usable / deployable approach for custom translators is a key part of extending the Gluster Developer Community, especially in combination with rapid feature prototyping through Glupy.
 
-Scope
------
+## Scope
 
 ### Nature of proposed change
 
@@ -83,33 +78,27 @@ TBD
 
 TBD
 
-How To Test
------------
+## How To Test
 
 TBD
 
-User Experience
----------------
+## User Experience
 
 TBD
 
-Dependencies
-------------
+## Dependencies
 
 No new dependencies.
 
-Documentation
--------------
+## Documentation
 
 At least "Getting Started" documentation and API documentation needs to be created, including libglusterfs APIs.
 
-Status
-------
+## Status
 
 Initial concept proposal only.
 
-Comments and Discussion
------------------------
+## Comments and Discussion
 
 -   An initial potential concept for the JSON fragment is on the mailing list:
     -   <http://lists.nongnu.org/archive/html/gluster-devel/2013-08/msg00080.html>

@@ -1,31 +1,28 @@
+# Small-file performance
+
 ([Back to 3.7 planning page](Planning37 "wikilink"))
 
-Feature
--------
+## Feature
 
 Small-file performance
 
-Summary
--------
+## Summary
 
 This page describes a menu of optimizations that together can improve small-file performance, along with expected cases where optimizations matter, degree of improvement expected, and degree of difficulty. -
 
-Owners
-------
+## Owners
 
 Shyamsundar Ranganathan <srangana@redhat.com>
 
 Ben England <bengland@redhat.com>
 
-Current status
---------------
+## Current status
 
 Some of these optimizations are proposed patches upstream, some are also features being planned, such as Darcy's Gluster V4 DHT and NSR changes, and some are not specified yet at all. Where they already exist in some form links will be provided.
 
 Some previous optimizations have been included already in the Gluster code base, such as quick-read and open-behind translators. While these were useful and do improve throughput, they do not solve the general problem.
 
-Detailed Description
---------------------
+## Detailed Description
 
 What is a small file? While this term seems ambiguous, it really is just a file where the metadata access time far exceeds the data access time. Another term used for this is "metadata-intensive workload". To be clear, it is possible to have a metadata-intensive workload running against large files, if it is not the file data that is being accessed (example: "ls -l", "rm"). But what we are really concerned with is throughput and response time of common operations on files where the data is being accessed but metadata access time is severely restricting throughput.
 
@@ -35,13 +32,11 @@ So why do we care? Many of us anticipated that many Gluster workloads would have
 
 The single-threadedness of many customer applications (examples include common Linux utilities such as rsync and tar) amplifies this problem, converting what was a throughput problem into a *latency* problem.
 
-Benefit to GlusterFS
---------------------
+## Benefit to GlusterFS
 
 Improvement of small-file performance will remove a barrier to widespread adoption of this filesystem for mainstream use.
 
-Scope
------
+## Scope
 
 Although the scope of the individual changes is limited, the overall scope is very wide. Some changes can be done incrementally, and some cannot. That is why changes are presented as a menu rather than an all-or-nothing proposal.
 
@@ -207,35 +202,29 @@ lookup-unhashed-auto change would require an additional xattr to track cases whe
 
 DHT+NSR V4 require big changes to glusterd, covered elsewhere.
 
-How To Test
------------
+## How To Test
 
 Small-file performance testing methods are discussed in [Gluster performance test page](http://www.gluster.org/community/documentation/index.php/Performance_Testing)
 
-User Experience
----------------
+## User Experience
 
 We anticipate that user experience will become far more pleasant as the system performance matches the user expectations and the hardware capacity. Operations like loading data into Gluster and running traditional NFS or SMB apps will be completed in a reasonable amount of time without heroic effort from sysadmins.
 
 SSDs are becoming an increasingly important form of storage, possibly even replacing traditional spindles for some high-IOPS apps in the 2016 timeframe. Multi-thread-epoll and xattr+stat caching are a requirement for Gluster to utilize more CPUs, and utilize them more efficiently, to keep up with SSDs.
 
-Dependencies
-------------
+## Dependencies
 
 None other than above.
 
-Documentation
--------------
+## Documentation
 
 lookup-unhashed-auto behavior and how to monitor it will have to be documented.
 
-Status
-------
+## Status
 
 Design-ready
 
-Comments and Discussion
------------------------
+## Comments and Discussion
 
 This work can be, and should be, done incrementally. However, if we order these investments by ratio of effort to perf improvement, it might look like this:
 

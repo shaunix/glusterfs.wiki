@@ -1,34 +1,30 @@
-Feature
--------
+# Snapshot of Gluster Volume
+
+## Feature
 
 Snapshot of Gluster Volume
 
-Summary
--------
+## Summary
 
 Gluster volume snapshot will provide point-in-time copy of a GlusterFS volume. This snapshot is an online-snapshot therefore file-system and its associated data continue to be available for the clients, while the snapshot is being taken.
 
 Snapshot of a GlusterFS volume will create another read-only volume which will be a point-in-time copy of the original volume. Users can use this read-only volume to recover any file(s) they want. Snapshot will also provide restore feature which will help the user to recover an entire volume. The restore operation will replace the original volume with the snapshot volume.
 
-Owner(s)
---------
+## Owner(s)
 
 Rajesh Joseph <rjoseph@redhat.com>
 
-Copyright
----------
+## Copyright
 
 Copyright (c) 2013-2014 Red Hat, Inc. <http://www.redhat.com>
 
 This feature is licensed under your choice of the GNU Lesser General Public License, version 3 or any later version (LGPLv3 or later), or the GNU General Public License, version 2 (GPLv2), in all cases as published by the Free Software Foundation.
 
-Current status
---------------
+## Current status
 
 Gluster volume snapshot support is provided in GlusterFS 3.6
 
-Detailed Description
---------------------
+## Detailed Description
 
 GlusterFS snapshot feature will provide a crash consistent point-in-time copy of Gluster volume(s). This snapshot is an online-snapshot therefore file-system and its associated data continue to be available for the clients, while the snapshot is being taken. As of now we are not planning to provide application level crash consistency. That means if a snapshot is restored then applications need to rely on journals or other technique to recover or cleanup some of the operations performed on GlusterFS volume.
 
@@ -38,16 +34,14 @@ Gluster volume snapshot is nothing but snapshots of all the bricks in the volume
 
 For details about barrier [Server Side Barrier](http://www.gluster.org/community/documentation/index.php/Features/Server-side_Barrier_feature)
 
-Benefit to GlusterFS
---------------------
+## Benefit to GlusterFS
 
 Snapshot of glusterfs volume allows users to
 
 -   A point in time checkpoint from which to recover/failback
 -   Allow read-only snaps to be the source of backups.
 
-Scope
------
+## Scope
 
 ### Nature of proposed change
 
@@ -67,8 +61,7 @@ Snapshot will create new volume per snapshot. These volumes are stored in /var/l
 
 Snapshot information and snapshot volume details are stored in persistent stores.
 
-How To Test
------------
+## How To Test
 
 For testing this feature one needs to have mulitple thinly provisioned volumes or else need to create LVM using loop back devices.
 
@@ -78,8 +71,7 @@ Each brick needs to be in a independent LVM. And these LVMs should be thinly pro
 
 See the User Experience section for various commands of snapshot.
 
-User Experience
----------------
+## User Experience
 
 ##### Snapshot creation
 
@@ -143,8 +135,7 @@ This command restores an already taken snapshot of single or multiple volumes. S
 
 Once the snapshot is restored it will be deleted from the list of snapshot.
 
-Dependencies
-------------
+## Dependencies
 
 To provide support for a crash-consistent snapshot feature Gluster core com- ponents itself should be crash-consistent. As of now Gluster as a whole is not crash-consistent. In this section we will identify those Gluster components which are not crash-consistent.
 
@@ -204,15 +195,12 @@ The other issue with the current AFR is that it writes the volume name to the ex
 
 Another dependency on AFR is that currently there is no direct API or call back function which will tell that AFR self-healing is completed on a volume. This feature is required to heal a snapshot volume before restore.
 
-Documentation
--------------
+## Documentation
 
-Status
-------
+## Status
 
 In development
 
-Comments and Discussion
------------------------
+## Comments and Discussion
 
 <Follow here>

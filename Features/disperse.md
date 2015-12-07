@@ -1,25 +1,22 @@
-Feature
-=======
+# Dispersed volume translator
+
+## Feature
 
 Dispersed volume translator
 
-Summary
-=======
+## Summary
 
 The disperse translator is a new type of volume for GlusterFS that can be used to offer a configurable level of fault tolerance while optimizing the disk space waste. It can be seen as a RAID5-like volume.
 
-Owners
-======
+## Owners
 
 Xavier Hernandez <xhernandez@datalab.es>
 
-Current status
-==============
+## Current status
 
 A working version is included in GlusterFS 3.6
 
-Detailed Description
-====================
+## Detailed Description
 
 The disperse translator is based on erasure codes to allow the recovery of the data stored on one or more bricks in case of failure. The number of bricks that can fail without losing data is configurable.
 
@@ -31,41 +28,33 @@ A versioning system is used to dectect inconsistencies and initiate a self-heal 
 
 All these operations are made on the fly, transparently to the user.
 
-Benefit to GlusterFS
-====================
+## Benefit to GlusterFS
 
 It can be used to create volumes with a configurable level of redundancy (like replicate), but optimizing disk usage.
 
-Scope
-=====
+## Scope
 
-Nature of proposed change
--------------------------
+### Nature of proposed change
 
 The dispersed volume is implemented by a client-side translator that will be responsible of encoding/decoding the brick contents.
 
-Implications on manageability
------------------------------
+### Implications on manageability
 
 The new type of volume will be configured as any other one. However the healing operations are quite different and maybe will be necessary to handle them separately.
 
-Implications on presentation layer
-----------------------------------
+### Implications on presentation layer
 
 N/A
 
-Implications on persistence layer
----------------------------------
+### Implications on persistence layer
 
 N/A
 
-Implications on 'GlusterFS' backend
------------------------------------
+### Implications on 'GlusterFS' backend
 
 N/A
 
-Modification to GlusterFS metadata
-----------------------------------
+### Modification to GlusterFS metadata
 
 Three new extended attributes are created to manage a dispersed file:
 
@@ -73,13 +62,11 @@ Three new extended attributes are created to manage a dispersed file:
 -   trusted.ec.version: Tracks the number of changes made to the file.
 -   trusted.ec.size: Tracks the real size of the file.
 
-Implications on 'glusterd'
---------------------------
+### Implications on 'glusterd'
 
 glusterd and cli have been modified to add the needed functionality to create and manage dispersed volumes.
 
-How To Test
-===========
+## How To Test
 
 There is a new glusterd syntax to create dispersed volumes:
 
@@ -91,25 +78,20 @@ When 'redundancy' is not specified, it's default value is computed so that it ge
 
 Once created, the disperse volume can be started, mounted and used as any other volume.
 
-User Experience
-===============
+## User Experience
 
 Almost the same. Only a new volume type added.
 
-Dependencies
-============
+## Dependencies
 
 None
 
-Documentation
-=============
+## Documentation
 
 Not available yet.
 
-Status
-======
+## Status
 
 First implementation ready.
 
-Comments and Discussion
-=======================
+## Comments and Discussion

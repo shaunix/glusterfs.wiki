@@ -1,27 +1,24 @@
+# RDMA Improvements
+
 ([Back to 3.6 planning page](Planning36 "wikilink")?)
 
-Feature
--------
+## Feature
 
-**RDMA Improvements**
+RDMA Improvements
 
-Summary
--------
+## Summary
 
 This proposal is regarding getting RDMA volumes out of tech preview.
 
-Owners
-------
+## Owners
 
 Raghavendra Gowdappa <rgowdapp@redhat.com> Vijay Bellur <vbellur@redhat.com>
 
-Current status
---------------
+## Current status
 
 Work in progress
 
-Detailed Description
---------------------
+## Detailed Description
 
 Fix known & unknown issues in volumes with transport type rdma so that RDMA can be used as the interconnect between client - servers & between servers.
 
@@ -30,11 +27,9 @@ Fix known & unknown issues in volumes with transport type rdma so that RDMA can 
 -   librdmacm for connection management - with this there is a requirement that the brick has to listen on an IPoIB address and this affects our current ability where a peer has the flexibility to connect to either ethernet or infiniband address. Another related feature Better peer identification will help us to resolve this issue.
 -   More testing required
 
-Benefit to GlusterFS
---------------------
+## Benefit to GlusterFS
 
-Scope
------
+## Scope
 
 ### Nature of proposed change
 
@@ -64,30 +59,24 @@ No impact
 
 No impact
 
-How To Test
------------
+## How To Test
 
 TBD
 
-User Experience
----------------
+## User Experience
 
 TBD
 
-Dependencies
-------------
+## Dependencies
 
 Better Peer identification
 
-Documentation
--------------
+## Documentation
 
 TBD
 
-Status
-------
+## Status
 
 In development
 
-Comments and Discussion
------------------------
+## Comments and Discussion

@@ -1,7 +1,8 @@
+# File Snapshots in GlusterFS
+
 ([Back to 3.5 planning page](Planning35 "wikilink"))
 
-Feature
--------
+## Feature
 
 File Snapshots in GlusterFS
 

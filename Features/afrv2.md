@@ -1,29 +1,26 @@
+# AFR Refactor
+
 ([Back to 3.5 planning page](Planning35 "wikilink"))
 
-Feature
--------
+## Feature
 
 This feature is major code re-factor of current afr along with a key design change in the way changelog extended attributes are stored in afr.
 
-Summary
--------
+## Summary
 
 This feature introduces design change in afr which separates ongoing transaction, pending operation count for files/directories.
 
-Owners
-------
+## Owners
 
 Anand Avati
 
 Pranith Kumar Karampuri
 
-Current status
---------------
+## Current status
 
 The feature is in final stages of review at <http://review.gluster.org/6010>
 
-Detailed Description
---------------------
+## Detailed Description
 
 How AFR works:
 
@@ -37,13 +34,11 @@ Today, a PRE-OP increments the pending counters of all elements in the array (wh
 
 The change is to now have only one dirty flag on each server per file. We also make the PRE-OP increment only that dirty flag rather than all the elements of the pending array. The dirty flag must be set before performing the operation, and based on which of the servers the operation failed, we will set the pending counters representing these failed servers on the remaining ones in the POST-OP phase. The dirty counter is also cleared at the end of the POST-OP. This means, in successful operations only the dirty flag (one integer) is incremented and decremented per server per file. However if a pending counter is set because of an operation failure, then the flag is an unambiguous "finger pointing" at the other server. Meaning, if a file has a pending counter AND a dirty flag, it will not undermine the "strength" of the pending counter. This change completely removes today's ambiguity of whether a pending counter represents a still ongoing operation (or crashed in transit) vs a surely missed operation.
 
-Benefit to GlusterFS
---------------------
+## Benefit to GlusterFS
 
 It increases the clarity of whether a file has any ongoing transactions and any pending self-heals. Code is more maintainable now.
 
-Scope
------
+## Scope
 
 ### Nature of proposed change
 
@@ -73,63 +68,51 @@ This changes the way pending counts vs Ongoing transactions are represented in c
 
 None
 
-How To Test
------------
+## How To Test
 
 Same test cases of afrv1 hold.
 
-User Experience
----------------
+## User Experience
 
 None
 
-Dependencies
-------------
+## Dependencies
 
 None
 
-Documentation
--------------
+## Documentation
 
 ---
 
-Status
-------
+## Status
 
 The feature is in final stages of review at <http://review.gluster.org/6010>
 
-Comments and Discussion
------------------------
+## Comments and Discussion
 
 ---
 
-Summary
--------
+## Summary
 
 <Brief Description of the Feature>
 
-Owners
-------
+## Owners
 
 <Feature Owners - Ideally includes you :-)>
 
-Current status
---------------
+## Current status
 
 <Provide details on related existing features, if any and why this new feature is needed>
 
-Detailed Description
---------------------
+## Detailed Description
 
 <Detailed Feature Description>
 
-Benefit to GlusterFS
---------------------
+## Benefit to GlusterFS
 
 <Describe Value additions to GlusterFS>
 
-Scope
------
+## Scope
 
 ### Nature of proposed change
 
@@ -159,32 +142,26 @@ Scope
 
 <persistent store, configuration changes, brick-op...>
 
-How To Test
------------
+## How To Test
 
 <Description on Testing the feature>
 
-User Experience
----------------
+## User Experience
 
 <Changes in CLI, effect on User experience...>
 
-Dependencies
-------------
+## Dependencies
 
 <Dependencies, if any>
 
-Documentation
--------------
+## Documentation
 
 <Documentation for the feature>
 
-Status
-------
+## Status
 
 <Status of development - Design Ready, In development, Completed>
 
-Comments and Discussion
------------------------
+## Comments and Discussion
 
 <Follow here>

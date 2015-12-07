@@ -1,29 +1,26 @@
+# Clone of a Snapshot
+
 ([Back to 3.7 planning page](Planning37 "wikilink"))
 
-Feature
--------
+## Feature
 
 Clone of a Snapshot
 
-Summary
--------
+## Summary
 
 GlusterFS volume snapshot provides point-in-time copy of a GlusterFS volume. When we take a volume snapshot, the newly created snap volume is a read only volume.
 
 By this feature, this snap volume can be later 'cloned' to create a new regular volume which contains the same contents of snapshot bricks. This is a space efficient clone therefore it will be created instantaneously and will share the disk space in the back-end, just like a snapshot and the origin volume.
 
-Owners
-------
+## Owners
 
 Mohammed Rafi KC <rkavunga@redhat.com>
 
-Current status
---------------
+## Current status
 
 Requiremnt for openstack manila.
 
-Detailed Description
---------------------
+## Detailed Description
 
 Snapshot create will take point-in-time snapshot of a volume. upon successful completion, it will create a new read/only volume. But the new volume is not considered as a regular volume, which prevents us to perform any volume related operations on this snapshot volume. The ultimate aim of this feature is creating a new regular volume out of this snap.
 
@@ -37,13 +34,11 @@ The above command will create a read-only snapshot "snap1" from volume vol1.
 
 The above command will create a regular gluster volume share1 from snap1.
 
-Benefit to GlusterFS
---------------------
+## Benefit to GlusterFS
 
 We will have a writable snapshot.
 
-Scope
------
+## Scope
 
 ### Nature of proposed change
 
@@ -61,26 +56,20 @@ There will be performance degradation for the first write of a each block of mai
 
 none
 
-How To Test
------------
+## How To Test
 
 create a volume Take snapshot create a clone. start the clone. cloned volume should support all operation for a regular volume.
 
-User Experience
----------------
+## User Experience
 
 there will an additional cli option for snapshot. gluster snapshot clone <clonename> <snapname> \[<description> <description test>\] \[force\]
 
-Dependencies
-------------
+## Dependencies
 
-Documentation
--------------
+## Documentation
 
-Status
-------
+## Status
 
 In development
 
-Comments and Discussion
------------------------
+## Comments and Discussion

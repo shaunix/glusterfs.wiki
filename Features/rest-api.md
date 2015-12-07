@@ -1,25 +1,22 @@
-Feature
--------
+# REST API for GlusterFS
+
+## Feature
 
 REST API for GlusterFS
 
-Summary
--------
+## Summary
 
 Provides REST API for Gluster Volume and Peer Management.
 
-Owners
-------
+## Owners
 
 Aravinda VK <mail@aravindavk.in> (http://aravindavk.in)
 
-Current status
---------------
+## Current status
 
 REST API is not available in GlusterFS.
 
-Detailed Description
---------------------
+## Detailed Description
 
 GlusterFS REST service can be started by running following command in any node.
 
@@ -34,13 +31,11 @@ Features:
 -   Any REST client can be used.
 -   JSON output
 
-Benefit to GlusterFS
---------------------
+## Benefit to GlusterFS
 
 Provides REST API for GlusterFS cluster.
 
-Scope
------
+## Scope
 
 ### Nature of proposed change
 
@@ -58,17 +53,13 @@ New code.
 
 ### Implications on 'glusterd'
 
-How To Test
------------
+## How To Test
 
-User Experience
----------------
+## User Experience
 
-Dependencies
-------------
+## Dependencies
 
-Documentation
--------------
+## Documentation
 
 ### Usage:
 
@@ -142,10 +133,8 @@ Getting volume information
     GET    /api/1/volumes
     GET    /api/1/volumes/:name
 
-Status
-------
+## Status
 
 50% Coding complete, Started writing documentation.
 
-Comments and Discussion
------------------------
+## Comments and Discussion

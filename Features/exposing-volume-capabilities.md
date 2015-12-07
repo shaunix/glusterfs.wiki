@@ -1,25 +1,23 @@
-Feature
--------
+# Exposing Volume Capabilities
+
+## Feature
 
 Provide a capability to:
 
 -   Probe the type (posix or bd) of volume.
 -   Provide list of capabilities of a xlator/volume. For example posix xlator could support zerofill, BD xlator could support offloaded copy, thin provisioning etc
 
-Summary
--------
+## Summary
 
 With multiple storage translators (posix and bd) being supported in GlusterFS, it becomes necessary to know the volume type so that user can issue appropriate calls that are relevant only to the a given volume type. Hence there needs to be a way to expose the type of the storage translator of the volume to the user.
 
 BD xlator is capable of providing server offloaded file copy, server/storage offloaded zeroing of a file etc. This capabilities should be visible to the client/user, so that these features can be exploited.
 
-Owners
-------
+## Owners
 
 M. Mohan Kumar, Bharata B Rao.
 
-Current status
---------------
+## Current status
 
 BD xlator exports capability information through gluster volume info (and --xml) output. For eg:
 
@@ -44,8 +42,7 @@ But this capability information should also exposed through some other means so 
 
 Exposing about type of volume (ie posix or BD) is still in conceptual state currently and needs discussion.
 
-Detailed Description
---------------------
+## Detailed Description
 
 1.  Type
       
@@ -59,15 +56,13 @@ Detailed Description
       
     BD xlator supports new features such as server offloaded file copy, thin provisioned VM images etc (there is a patch posted to Gerrit to add server offloaded file zeroing in posix xlator). There is no standard way of exploiting these features from client side (such as syscall to exploit server offloaded copy). So these features need to be exported to the client so that they can be used. BD xlator V2 patch exports these capabilities information through gluster volume info (and --xml) output. But if a client is not part of GlusterFS peer it can't run volume info command to get the list of capabilities of a given GlusterFS volume. Also GlusterFS block driver in qemu need to get the capability list so that these features are used.
 
-Benefit to GlusterFS
---------------------
+## Benefit to GlusterFS
 
 Enables proper consumption of BD xlator and client exploits new features added in both posix and BD xlator.
 
 ### Scope
 
-Nature of proposed change
--------------------------
+## Nature of proposed change
 
 -   Quickest way to expose volume type to a client can be achieved by using getxattr fop. When a client issues getxattr("volume\_type") on a root gfid, bd xlator will return 1 implying its BD xlator. But posix xlator will return ENODATA and client code can interpret this as posix xlator.
 
@@ -75,54 +70,42 @@ Nature of proposed change
 
 -   Also capability list can be returned via getxattr("caps") for root gfid.
 
-Implications on manageability
------------------------------
+## Implications on manageability
 
 None.
 
-Implications on presentation layer
-----------------------------------
+## Implications on presentation layer
 
 N/A
 
-Implications on persistence layer
----------------------------------
+## Implications on persistence layer
 
 N/A
 
-Implications on 'GlusterFS' backend
------------------------------------
+## Implications on 'GlusterFS' backend
 
 N/A
 
-Modification to GlusterFS metadata
-----------------------------------
+## Modification to GlusterFS metadata
 
 N/A
 
-Implications on 'glusterd'
---------------------------
+## Implications on 'glusterd'
 
 N/A
 
-How To Test
------------
+## How To Test
 
-User Experience
----------------
+## User Experience
 
-Dependencies
-------------
+## Dependencies
 
-Documentation
--------------
+## Documentation
 
-Status
-------
+## Status
 
 Patch : <http://review.gluster.org/#/c/4809/>
 
 Status : Merged
 
-Comments and Discussion
------------------------
+## Comments and Discussion

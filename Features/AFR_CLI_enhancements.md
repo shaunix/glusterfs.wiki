@@ -1,22 +1,20 @@
-Feature
--------
+# AFR CLI enhancements
+
+## Feature
 
 AFR CLI enhancements
 
-SUMMARY
--------
+## SUMMARY
 
 Presently the AFR reporting via CLI has lots of problems in the representation of logs because of which they may not be able to use the data effectively. This feature is to correct these problems and provide a coherent mechanism to present heal status,information and the logs associated.
 
-Owners
-------
+## Owners
 
 Venkatesh Somayajulu
 
 Raghavan
 
-Current status
---------------
+## Current status
 
 There are many bugs related to this which indicates the current status and why these requirements are required.
 
@@ -38,8 +36,7 @@ There are many bugs related to this which indicates the current status and why t
 
 There is a master bug 926044 that sums up most of the above problems. It does give the QA perspective of the current representation out of the present reporting infrastructure.
 
-Detailed Description
---------------------
+## Detailed Description
 
 1) One common thread among all the above complaints is that the information presented to the user is <B>FUD</B> because of the following reasons:
 
@@ -98,13 +95,11 @@ Options are:
 (b) Choose one particular brick as the source for split brain and heal all split brains from this brick.
 (c) Just remove the split brain information from changelog. We leave the exercise to the user to repair split brain where in he would rewrite to the split brained files. (right now the user is forced to remove xattrs manually for this step).
 
-Benefit to GlusterFS
---------------------
+## Benefit to GlusterFS
 
 Makes the end user more aware of healing status and provides statistics.
 
-Scope
------
+## Scope
 
 6.1. Nature of proposed change
 
@@ -134,23 +129,19 @@ N/A
 
 Changes for healing specific commands will be introduced.
 
-How To Test
------------
+## How To Test
 
 ` See documentation session`
 
-User Experience
----------------
+## User Experience
 
 ` `<Changes in CLI, effect on User experience...>
 
-Documentation
--------------
+## Documentation
 
 <http://review.gluster.org/#/c/7792/1/doc/features/afr-statistics.md>
 
-Status
-------
+## Status
 
 Patches :
 

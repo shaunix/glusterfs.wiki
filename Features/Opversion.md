@@ -1,25 +1,22 @@
-Feature
--------
+# Operating Version support in glusterd
+
+## Feature
 
 “Operating Version” support in 'glusterd' (GlusterFS's management daemon)
 
-Summary
--------
+## Summary
 
 “operating-version” support in 'glusterd' is required to ensure that different versions of gluster binary bits interact with each other without problems.
 
-Owners
-------
+## Owners
 
 Amar Tumballi <amarts@redhat.com> <br\> Kaushal Madappa <kaushal@redhat.com>
 
-Current status
---------------
+## Current status
 
 Currently 'glusterd' doesn't have any proper 'handshake' mechanism built in while getting another 'peer' into the cluster. All it does is looking at peer's RPC program & versions, and if the local RPC program and versions are same, it assumes it can understand the behavior of peer 'glusterd'. This is not the right behavior considering, not all features of glusterfs can result in the changes in management RPC procedures (and hence the RPC program versions may not even change over different versions). For example enabling a option through 'gluster volume set' interface requires just changes into how it is handled while writing the 'volume file' and not at all dependent on what is transferred on wire. So, the current handshake mechanism doesn't prevent any user from having a cluster of glusterds, but a 'volume create' can result in different type of configuration on few machines, which of-course would cause inconsistency of the volume, hence the user data.
 
-Detailed Description
---------------------
+## Detailed Description
 
 Operating-version (here after interchangeably referred as 'op-version'), is a number, which indicates the feature set which is being run in a given 'glusterd' process.
 
@@ -46,13 +43,11 @@ The op-version implementation is done by following below points.
 
 *More details regarding the implementation are given in the [appendix](#Appendix "wikilink")*
 
-Benefit to GlusterFS
---------------------
+## Benefit to GlusterFS
 
 With the implementation of 'op-version' in glusterd process, it becomes very easy for supporting the upgrade process. Also, this will enable gluster to work smoothly in a heterogeneous (with respect to binary version) manner across the cluster.
 
-Scope
------
+## Scope
 
 ### Nature of proposed change
 
@@ -93,38 +88,31 @@ None
 
 Look at [manageability](#Implications_on_manageability "wikilink")
 
-How To Test
------------
+## How To Test
 
 Test can be done by creating a cluster with different versions of gluster and checking if everything works as expected.
 
-User Experience
----------------
+## User Experience
 
 No changes anticipated for the user experience. User will continue to use the same set of commands which are provided in the documentation.
 
-Dependencies
-------------
+## Dependencies
 
 None
 
-Documentation
--------------
+## Documentation
 
 With this feature, the backward compatibility with older versions will break, ie., the peer probe and the regular handshake will fail between the glusterd processes with this feature, and glusterd without this feature.
 
-Status
-------
+## Status
 
 In development
 
-Comments and Discussion
------------------------
+## Comments and Discussion
 
 This feature page is not yet complete. It will be kept updated as regularly as possible. *-Kaushal*
 
-Appendix
---------
+## Appendix
 
 Mgmt daemon - Mgmt daemon interactions
 
@@ -132,7 +120,7 @@ The proposed solution involves the usage of an operating version (op\_version).
 
 Every glusterd in a cluster will operate at the same current\_op\_version, ie. a cluster will operate at current\_op\_version.
 
-**Increasing op\_version**
+### Increasing op\_version
 
 The current\_op\_version of a glusterd can be increased in the following cases.
 
@@ -176,7 +164,7 @@ The volume set operation will be as follows,
     -   If even one peer fails to raise current\_op\_version, stage will fail, current\_op\_version will be reverted to original.
 -   If all peers succeed, stage succeeds and the operation proceeds to commit state.
 
-**Decreasing op\_version**
+### Decreasing op\_version
 
 The current\_op\_version of cluster cannot be decreased by the direct action of any gluster command. It will occur automatically based on the feature of the highest versioned feature activated.
 
